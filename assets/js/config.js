@@ -13,7 +13,7 @@ window.SITE = {
   // Tanıtım videosu: YouTube bağlantısını aynen yapıştır (youtu.be/..., youtube.com/watch?v=...) ya da yalnız kimliği.
   // Boş bırakırsan "Video yakında" görünür.
   youtube: "https://www.youtube.com/watch?v=ZDJc6U62_gk",
-  videoPoster: "assets/screens/1.jpg",
+  videoPoster: "assets/screens/16.jpg",
 
   // CaptureUV fragmanı (CaptureUV bölümü). youtube doluysa o oynar; boşsa sitedeki mp4 oynar.
   captureuv: {
