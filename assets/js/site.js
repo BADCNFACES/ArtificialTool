@@ -19,10 +19,12 @@
     ["kits", "standard"], ["crossdata", "standard"], ["io", "standard"], ["cranium", "standard"], ["scripts", "standard"],
     ["realism", "standard"], ["gameplay", "standard"], ["unlock", "standard"], ["modpack", "standard"],
     ["face", "standard", "ultimate"], ["stadium", "standard", "ultimate"],
-    ["capture", "ultimate"], ["hair", "ultimate"], ["broadcast", "ultimate"], ["compdata", "ultimate"], ["career", "ultimate"],
+    ["capture", "ultimate"], ["hair", "ultimate"], ["compdata", "ultimate"],
+    ["broadcast", "ultimate", null, "soon"], ["career", "ultimate", null, "soon"],
   ];
-  // "Yakında" iken tamamlananlar (Yeni hazır şeridi)
-  const DONE = ["capture", "hair", "career", "broadcast", "unlock"];
+  // "Yakında" iken tamamlananlar ve hâlâ yakında olanlar
+  const DONE = ["capture", "hair", "unlock"];
+  const SOON = ["broadcast", "career"];
   // CaptureUV açıları (programdaki SLOT_GRID düzeni)
   const SLOTS = [["lf", 0, 0], ["front", 0, 1], ["rf", 0, 2], ["left", 1, 0], ["chin", 1, 1], ["right", 1, 2],
     ["lb", 2, 0], ["back", 2, 1], ["rb", 2, 2], ["top", 3, 1]];
@@ -163,41 +165,42 @@
   }
   function renderHubs() {
     const box = $("#lanes"); if (!box) return;
+    const soonTag = `<span class="ed soon">${esc(t("tag.soon"))}</span>`;
     box.innerHTML = ["lite", "standard", "ultimate"].map((ed, i) => {
-      const list = HUBS.filter(h => h[1] === ed || (ed === "ultimate" && h[2] === "ultimate" && h[1] !== "ultimate"));
-      const rows = list.map(([k, e, full]) => {
-        const partial = full && ed !== full;         // Standart'ta kısmen açık
-        return `<li><b>${esc(t(`h.${k}.t`))}</b>${partial ? `<em>→ ${esc(edName(full))}</em>` : ""}<span>${esc(t(`h.${k}.p`))}</span></li>`;
+      const list = HUBS.filter(h => h[1] === ed || (ed === "ultimate" && h[2] === "ultimate"));
+      const tiles = list.map(([k, e, full, flag]) => {
+        const partial = full && ed !== full;
+        const note = flag === "soon" ? soonTag : partial ? `<span class="ed ${full}">→ ${esc(edName(full))}</span>` : "";
+        return `<div class="tile${flag === "soon" ? " is-soon" : ""}"><div class="tile-top"><b>${esc(t(`h.${k}.t`))}</b>${note}</div><p>${esc(t(`h.${k}.p`))}</p></div>`;
       }).join("");
       return `<div class="lane ${ed} rv is-in">
-        <header><span class="ed ${ed}">${esc(edName(ed))}</span><b>${list.length}</b></header>
-        <h3>${esc(t("lane." + ed))}</h3>
-        ${i ? `<p class="inc">${esc(t("lane.inc"))}</p>` : ""}
-        <ul>${rows}</ul></div>`;
+        <div class="lane-head"><span class="ed ${ed}">${esc(edName(ed))}</span><h3>${esc(t("lane." + ed))}</h3>
+          ${i ? `<p>${esc(t("lane.inc"))}</p>` : ""}<b class="lane-n">${list.length}</b></div>
+        <div class="tiles">${tiles}</div></div>`;
     }).join("");
   }
   function renderDone() {
-    const box = $("#done"); if (!box) return;
-    box.innerHTML = DONE.map((k, i) => {
+    const card = (k, i, soon) => {
       const h = HUBS.find(x => x[0] === k) || [k, "ultimate"];
-      return `<article class="hub dn${i === 0 ? " lead" : ""}">
-        <span class="ok"><svg><use href="#i-check"/></svg>${esc(t("tag.done"))}</span>
-        <header><h3>${esc(t(`h.${k}.t`))}</h3><span class="ed ${h[2] || h[1]}">${esc(edName(h[2] || h[1]))}</span></header>
+      const ed = h[2] || h[1];
+      return `<article class="hub dn${i === 0 && !soon ? " lead" : ""}${soon ? " is-soon" : ""}">
+        ${soon ? "" : `<span class="ok"><svg><use href="#i-check"/></svg>${esc(t("tag.done"))}</span>`}
+        <header><h3>${esc(t(`h.${k}.t`))}</h3><span class="ed ${ed}">${esc(edName(ed))}</span></header>
         <p>${esc(t(`h.${k}.p`))}</p>
-        ${i === 0 ? `<a class="more" href="#captureuv">CaptureUV <svg><use href="#i-arrow"/></svg></a>` : ""}</article>`;
-    }).join("");
+        ${i === 0 && !soon ? `<a class="more" href="#captureuv">CaptureUV <svg><use href="#i-arrow"/></svg></a>` : ""}</article>`;
+    };
+    const box = $("#done"); if (box) box.innerHTML = DONE.map((k, i) => card(k, i, false)).join("");
+    const sb = $("#soon"); if (sb) sb.innerHTML = SOON.map((k, i) => card(k, i, true)).join("");
   }
 
   // ------------------------------------------------------------ CaptureUV
   function renderSlots() {
     const box = $("#slots"); if (!box) return;
-    box.innerHTML = SLOTS.map(([k, r, c]) => {
+    box.innerHTML = SLOTS.map(([k]) => {
       const yaw = SLOT_YAW[k], tilt = k === "top" ? -1 : k === "chin" ? 1 : 0;
-      return `<div class="slot s-${k}" style="grid-row:${r + 1};grid-column:${c + 1}">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><g style="transform:rotate(${yaw}deg);transform-origin:20px 22px">
+      return `<span class="chip s-${k}"><svg viewBox="0 0 40 40" aria-hidden="true"><g style="transform:rotate(${yaw}deg);transform-origin:20px 22px">
         <circle cx="20" cy="22" r="10" class="hd"/><path d="M20 12 l-3.2 -4.4 h6.4z" class="ns"/></g>
-        ${tilt ? `<path d="${tilt < 0 ? "M20 3v6m-3-3 3 3 3-3" : "M20 39v-6m-3 3 3-3 3 3"}" class="ar"/>` : ""}</svg>
-        <span>${esc(t("sl." + k))}</span></div>`;
+        ${tilt ? `<path d="${tilt < 0 ? "M20 3v6m-3-3 3 3 3-3" : "M20 39v-6m-3 3 3-3 3 3"}" class="ar"/>` : ""}</svg>${esc(t("sl." + k))}</span>`;
     }).join("");
   }
   function cuv() {
@@ -226,12 +229,13 @@
       ul.innerHTML = items.map((x, i) => `<li class="${i === 0 && ul.dataset.list !== "pl.lite" ? "inc" : ""}">${esc(x)}</li>`).join("");
     });
     const P = S.prices || {};
-    ["standard", "ultimate"].forEach(k => {
+    ["lite", "standard", "ultimate"].forEach(k => {
       const el = $(`[data-price="${k}"]`);
-      if (el) el.innerHTML = P[k] ? `${esc(P[k])} <small>${esc(t("plan.once"))}</small>` : `<small>${esc(t("plan.seeBmc"))}</small>`;
-      $$(`[data-price-mini="${k}"]`).forEach(s => { s.textContent = S.sales === false ? t("f.paidSoon") : (P[k] || t("plan.paidShort")); });
+      if (el) el.innerHTML = P[k] ? `${esc(P[k])} <small>${esc(t("plan.month"))}</small>` : `<small>${esc(t("plan.seeBmc"))}</small>`;
+      $$(`[data-price-mini="${k}"]`).forEach(s => {
+        s.textContent = S.sales === false && k !== "lite" ? t("f.paidSoon") : (P[k] ? `${P[k]} ${t("plan.month")}` : t("plan.paidShort"));
+      });
     });
-    if (P.lite) $('[data-price="lite"]').textContent = P.lite;
   }
 
   // ------------------------------------------------------------ görüntüler
@@ -261,20 +265,27 @@
     }
     shots = shotsFound;
     $("#goruntuler").hidden = !shots.length;
-    box.innerHTML = shots.slice(0, shotsShown).map((src, i) =>
-      `<figure class="shot" data-i="${i}" tabindex="0"><img src="${esc(src)}" alt="" loading="lazy"></figure>`).join("");
-    const more = $("#shots-more");
-    if (more) {
-      more.hidden = shots.length <= shotsShown;
-      more.textContent = `${t("shots.more")} (${shots.length - shotsShown})`;
-      more.onclick = () => { shotsShown += 12; renderShots(); };
-    }
+    if (!shots.length) return;
+    box.innerHTML = shots.map((src, i) =>
+      `<button type="button" class="g-th" data-i="${i}" aria-label="${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("");
+    gShow(cur);
+  }
+  function gShow(i) {
+    if (!shots.length) return;
+    cur = (i + shots.length) % shots.length;
+    const img = $("#g-img"); if (img) img.src = shots[cur];
+    const c = $("#g-count"); if (c) c.textContent = `${cur + 1} / ${shots.length}`;
+    $$("#shots .g-th").forEach((b, k) => b.classList.toggle("on", k === cur));
+    const th = $(`#shots .g-th[data-i="${cur}"]`);
+    if (th) { const st = $("#shots"); st.scrollTo({left: th.offsetLeft - st.clientWidth / 2 + th.clientWidth / 2, behavior: "smooth"}); }
   }
   function lightbox() {
     const lb = $("#lb");
-    const show = i => { if (!shots.length) return; cur = (i + shots.length) % shots.length; $("#lb-img").src = shots[cur]; $("#lb-cap").textContent = `${cur + 1} / ${shots.length}`; lb.classList.add("on"); };
-    $("#shots").addEventListener("click", e => { const f = e.target.closest("[data-i]"); if (f) show(+f.dataset.i); });
-    $("#shots").addEventListener("keydown", e => { const f = e.target.closest("[data-i]"); if (f && e.key === "Enter") show(+f.dataset.i); });
+    const show = i => { if (!shots.length) return; gShow(i); $("#lb-img").src = shots[cur]; $("#lb-cap").textContent = `${cur + 1} / ${shots.length}`; lb.classList.add("on"); };
+    $("#shots").addEventListener("click", e => { const f = e.target.closest("[data-i]"); if (f) gShow(+f.dataset.i); });
+    $("#g-frame").addEventListener("click", () => show(cur));
+    $("#gallery .g-nav.prev").addEventListener("click", () => gShow(cur + (lang === "ar" ? 1 : -1)));
+    $("#gallery .g-nav.next").addEventListener("click", () => gShow(cur + (lang === "ar" ? -1 : 1)));
     lb.addEventListener("click", e => {
       if (e.target.closest(".prev")) return show(cur - 1);
       if (e.target.closest(".next")) return show(cur + 1);
@@ -290,13 +301,13 @@
 
   // ------------------------------------------------------------ SSS
   function renderFaq() {
-    const qa = [...(t("faq.cuv") || []), ...(t("faq") || [])];
+    const qa = t("faq") || [];
     $("#faq").innerHTML = qa.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
   }
 
   // ------------------------------------------------------------ talep formu
   function edition() { const r = $("#req-form input[name=edition]:checked"); return r ? r.value : "ultimate"; }
-  function togglePayer() { const f = $("#f-payer"); if (f) f.style.display = edition() === "lite" ? "none" : ""; }
+  function togglePayer() { const f = $("#f-payer"); if (f) f.style.display = ""; }   // her sürüm ücretli (aylık üyelik)
   function form() {
     const f = $("#req-form"), msg = $("#form-msg"), send = $("#f-send");
     f.addEventListener("change", e => { if (e.target.name === "edition") togglePayer(); });
@@ -309,7 +320,7 @@
       const payer = $("#payer").value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return err("BAD_EMAIL");
       if (email.toLowerCase() !== email2.toLowerCase()) return err("MISMATCH");
-      if (ed !== "lite" && !payer) return err("NO_PAYER");
+      if (!payer) return err("NO_PAYER");
       if (!$("#consent").checked) return err("CONSENT");
       send.disabled = true; send.querySelector("span").textContent = t("f.sending");
       try {

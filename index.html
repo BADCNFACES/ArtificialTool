@@ -74,12 +74,7 @@
   <div class="wrap">
     <div class="intro-head rv">
       <a class="pill" href="#captureuv"><b data-i18n="hero.pillTag">Yeni</b><span data-i18n="hero.pill">CaptureUV · fotoğraftan oyuncu yüzü</span><svg class="pill-arrow"><use href="#i-arrow"/></svg></a>
-      <h1 class="h-display">
-        <span data-i18n="hero.l1">Kadro</span><i aria-hidden="true">/</i>
-        <span data-i18n="hero.l2">Forma</span><i aria-hidden="true">/</i>
-        <span data-i18n="hero.l3">Stadyum</span><i aria-hidden="true">/</i>
-        <span data-i18n="hero.l4">Yüz</span>
-      </h1>
+      <h1 class="h-display"><span data-i18n="final.title">Oyununu kur</span></h1>
       <p class="lead" data-i18n="hero.lead">EA Sports FC 27 kadrolarını lig, takım, oyuncu, forma, stadyum, yayın ve yüz hub'larıyla düzenle.</p>
       <div class="cta">
         <a class="btn pri" id="dl-btn" href="#talep"><svg><use href="#i-dl"/></svg><span data-i18n="cta.download">Launcher'ı indir</span></a>
@@ -114,11 +109,11 @@
     <div class="cuv-head rv">
       <div class="cuv-brand">
         <img class="cuv-logo" src="assets/captureuv/logo.png" alt="CaptureUV" width="1000" height="333">
-        <span class="ed ultimate" data-i18n="cuv.badge">Ultimate · Face Hub</span>
+        <div class="cuv-tags"><span class="ed ultimate" data-i18n="cuv.only">Yalnız Ultimate'te</span><span class="ed early">Early access</span></div>
       </div>
       <div class="cuv-copy">
         <h2 data-i18n="cuv.title">Fotoğraftan oyuna hazır yüz</h2>
-        <p data-i18n="cuv.lead">Bir oyuncunun fotoğraflarını ver; CaptureUV kafayı her açıdan ölçüp oturtur, 4K dokuyu fotoğraftan çıkarır, temizler ve FC 27'ye hazır dışa aktarır.</p>
+        <p data-i18n="cuv.lead"></p>
       </div>
     </div>
 
@@ -136,24 +131,22 @@
       </div>
     </div>
 
-    <!-- adımlar -->
-    <ol class="cuv-steps">
-      <li class="rv"><div class="ico"><svg><use href="#i-cam"/></svg></div><h3 data-i18n="cp1.t">Fotoğrafları bırak</h3><p data-i18n="cp1.p"></p></li>
-      <li class="rv"><div class="ico"><svg><use href="#i-grid"/></svg></div><h3 data-i18n="cp2.t">Her açıdan oturt</h3><p data-i18n="cp2.p"></p></li>
-      <li class="rv"><div class="ico"><svg><use href="#i-layers"/></svg></div><h3 data-i18n="cp3.t">4K doku ve temizlik</h3><p data-i18n="cp3.p"></p></li>
-      <li class="rv"><div class="ico"><svg><use href="#i-export"/></svg></div><h3 data-i18n="cp4.t">Oyuna aktar</h3><p data-i18n="cp4.p"></p></li>
-    </ol>
-
-    <!-- açılar + görünümler -->
-    <div class="cuv-duo">
-      <div class="panel angles rv">
-        <h3 data-i18n="cuv.ang.t">10 açı, tek kafa</h3>
-        <p data-i18n="cuv.ang.p"></p>
-        <div class="slots" id="slots"></div>
+    <div class="cuv-main">
+      <div class="cuv-flow rv">
+        <ol class="cuv-steps">
+          <li><b>01</b><div><h3 data-i18n="cp1.t">Fotoğrafları bırak</h3><p data-i18n="cp1.p"></p></div></li>
+          <li><b>02</b><div><h3 data-i18n="cp2.t">Her açıdan oturt</h3><p data-i18n="cp2.p"></p></div></li>
+          <li><b>03</b><div><h3 data-i18n="cp3.t">4K doku ve temizlik</h3><p data-i18n="cp3.p"></p></div></li>
+          <li><b>04</b><div><h3 data-i18n="cp4.t">Oyuna aktar</h3><p data-i18n="cp4.p"></p></div></li>
+        </ol>
+        <div class="angles">
+          <h4 data-i18n="cuv.ang.t">10 açı, tek kafa</h4>
+          <div class="chips" id="slots"></div>
+        </div>
       </div>
-      <div class="panel views rv">
+      <div class="cuv-view rv">
         <div class="views-top">
-          <div><h3 data-i18n="cuv.view.t">Tel kafesten dokuya</h3><p data-i18n="cuv.view.p"></p></div>
+          <h3 data-i18n="cuv.view.t">Tel kafesten dokuya</h3>
           <div class="seg" role="tablist" id="view-seg">
             <button role="tab" aria-selected="false" data-v="wire" data-i18n="vw.wire">Tel kafes</button>
             <button role="tab" aria-selected="false" data-v="clay" data-i18n="vw.clay">Kil</button>
@@ -164,35 +157,21 @@
           <img data-v="wire" src="assets/captureuv/wire.jpg" alt="">
           <img data-v="clay" src="assets/captureuv/clay.jpg" alt="">
           <img data-v="tex" class="on" src="assets/captureuv/tex.jpg" alt="">
-          <span class="view-tag">Player 01</span>
+          <span class="view-tag">Francesco Pio Esposito</span>
         </div>
       </div>
     </div>
 
-    <!-- haritalar -->
     <div class="cuv-maps rv">
-      <div class="maps-copy"><h3 data-i18n="cuv.maps.t">Oyunun istediği haritalar</h3><p data-i18n="cuv.maps.p"></p></div>
-      <figure class="map big"><img src="assets/captureuv/albedo.jpg" alt=""><figcaption data-i18n="mp.albedo">Albedo · 4K</figcaption></figure>
-      <figure class="map"><img src="assets/captureuv/normal.jpg" alt=""><figcaption data-i18n="mp.normal">Normal</figcaption></figure>
-      <figure class="map"><img src="assets/captureuv/spec.jpg" alt=""><figcaption data-i18n="mp.spec">Specmask</figcaption></figure>
-    </div>
-
-    <!-- özellikler -->
-    <div class="cuv-feats">
-      <article class="card rv"><div class="ico"><svg><use href="#i-stack"/></svg></div><h3 data-i18n="cf1.t">Toplu mod</h3><p data-i18n="cf1.p"></p></article>
-      <article class="card rv"><div class="ico"><svg><use href="#i-ink"/></svg></div><h3 data-i18n="cf2.t">Dövmeler korunur</h3><p data-i18n="cf2.p"></p></article>
-      <article class="card rv"><div class="ico"><svg><use href="#i-eye"/></svg></div><h3 data-i18n="cf3.t">Oyun stili gözler</h3><p data-i18n="cf3.p"></p></article>
-      <article class="card rv"><div class="ico"><svg><use href="#i-pore"/></svg></div><h3 data-i18n="cf4.t">Ten ayrıntısı</h3><p data-i18n="cf4.p"></p></article>
-      <article class="card rv"><div class="ico"><svg><use href="#i-hair"/></svg></div><h3 data-i18n="cf5.t">Saç ve sakal</h3><p data-i18n="cf5.p"></p></article>
-      <article class="card rv"><div class="ico"><svg><use href="#i-export"/></svg></div><h3 data-i18n="cf6.t">Önizle, düzelt, aktar</h3><p data-i18n="cf6.p"></p></article>
-    </div>
-
-    <div class="cuv-line rv">
-      <div class="faces">
-        <img src="assets/captureuv/tex.jpg" alt=""><img src="assets/captureuv/p2.jpg" alt="" loading="lazy"><img src="assets/captureuv/p3.jpg" alt="" loading="lazy">
+      <h3 data-i18n="cuv.maps.t">Oyunun istediği haritalar</h3>
+      <div class="maps-row">
+        <figure class="map"><img src="assets/captureuv/albedo.jpg" alt=""><figcaption data-i18n="mp.albedo">Albedo · 4K</figcaption></figure>
+        <figure class="map"><img src="assets/captureuv/normal.jpg" alt=""><figcaption data-i18n="mp.normal">Normal</figcaption></figure>
+        <figure class="map"><img src="assets/captureuv/spec.jpg" alt=""><figcaption data-i18n="mp.spec">Specmask</figcaption></figure>
       </div>
-      <div class="cta"><a class="btn pri" href="#surumler"><svg><use href="#i-key"/></svg><span>Ultimate</span></a></div>
     </div>
+
+    <p class="cuv-note rv"><span class="ed early">Early access</span><span data-i18n="cuv.early"></span></p>
   </div>
 </section>
 
@@ -205,6 +184,10 @@
       <p data-i18n="done.lead">Bekleyen hub'ların hepsi tamamlandı ve bu sürümde açık.</p>
     </div>
     <div class="done" id="done"></div>
+    <div class="soon-row rv">
+      <div class="soon-head"><span class="ed soon" data-i18n="tag.soon">Yakında</span><h3 data-i18n="soon.title">Sırada</h3><p data-i18n="soon.lead"></p></div>
+      <div class="soon-list" id="soon"></div>
+    </div>
   </div>
 </section>
 
@@ -253,8 +236,15 @@
       <h2 data-i18n="shots.title">Programdan görüntüler</h2>
       <p data-i18n="shots.lead"></p>
     </div>
-    <div class="shots" id="shots"></div>
-    <div class="shots-more"><button type="button" class="btn" id="shots-more" hidden>Daha fazla göster</button></div>
+    <div class="gallery rv" id="gallery">
+      <div class="g-main">
+        <button type="button" class="g-nav prev" aria-label="‹">‹</button>
+        <figure class="g-frame" id="g-frame"><img id="g-img" alt=""></figure>
+        <button type="button" class="g-nav next" aria-label="›">›</button>
+        <span class="g-count" id="g-count"></span>
+      </div>
+      <div class="g-strip" id="shots"></div>
+    </div>
   </div>
 </section>
 
@@ -269,9 +259,10 @@
     <div class="plans">
       <div class="plan rv" data-plan="lite">
         <header><h3>Lite</h3><small data-i18n="lane.lite">Başlamak için ücretsiz</small></header>
-        <div class="price" data-price="lite"><span data-i18n="plan.free">Ücretsiz</span></div>
+        <div class="price" data-price="lite"></div>
         <ul data-list="pl.lite"></ul>
-        <a class="btn" href="#talep" data-pick="lite" data-i18n="plan.request">Kod talep et</a>
+        <a class="btn" data-bmc="lite" target="_blank" rel="noopener" data-i18n="plan.pay">Buy Me a Coffee ile öde</a>
+        <a class="btn sm" href="#talep" data-pick="lite" data-i18n="plan.paid">Ödedim, kod talep et</a>
       </div>
       <div class="plan rv" data-plan="standard">
         <header><h3 data-i18n="ed.standard">Standart</h3><small data-i18n="lane.standard">Kadro işinin tamamı</small></header>
@@ -317,7 +308,7 @@
       <form class="box rv" id="req-form" novalidate>
         <div class="f full"><label data-i18n="f.edition">Hangi sürüm?</label>
           <div class="eds">
-            <label><input type="radio" name="edition" value="lite"><span><b>Lite</b><small data-i18n="plan.free">Ücretsiz</small></span></label>
+            <label><input type="radio" name="edition" value="lite"><span><b>Lite</b><small data-price-mini="lite"></small></span></label>
             <label><input type="radio" name="edition" value="standard"><span><b data-i18n="ed.standard">Standart</b><small data-price-mini="standard"></small></span></label>
             <label><input type="radio" name="edition" value="ultimate" checked><span><b>Ultimate</b><small data-price-mini="ultimate"></small></span></label>
           </div></div>

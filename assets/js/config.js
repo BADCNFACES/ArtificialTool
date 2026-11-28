@@ -27,15 +27,15 @@ window.SITE = {
 
   // Bağlantılar
   launcher: "https://github.com/BADCNFACES/ArtificialTool/releases/download/ArtificialToolLauncher/ArtificialLauncher.exe",                                  // ArtificialLauncher.exe indirme adresi (boşsa düğme "Launcher yakında" der)
-  sales: false,                                  // false → Standart / Ultimate satın alımı "Yakında" (açınca true yap)
-  bmc: "https://buymeacoffee.com/KULLANICIADIN",  // Buy Me a Coffee sayfan
+  sales: true,                                   // false → Standart / Ultimate satın alımı "Yakında"
+  bmc: "https://buymeacoffee.com/badcnfaces/membership",  // Buy Me a Coffee üyelik sayfası (lisans sunucusundaki BRAND.bmc ile aynı)
   discord: "https://discord.gg/xuCJgxppgK",
   x: "https://x.com/Artificialtool",
 
-  // Sürüm fiyatları (görünen metin). Boş bırakırsan fiyat gösterilmez.
-  prices: { lite: "", standard: "", ultimate: "" },
-  // Ücretli sürümlerin Buy Me a Coffee bağlantıları (boşsa yukarıdaki bmc)
-  bmcLinks: { standard: "", ultimate: "" },
+  // Aylık üyelik fiyatları (görünen metin; lisans sunucusundaki PRICES ile aynı). Boşsa fiyat gösterilmez.
+  prices: { lite: "1 €", standard: "10 €", ultimate: "25 €" },
+  // Sürümlerin Buy Me a Coffee bağlantıları (boşsa yukarıdaki bmc)
+  bmcLinks: { lite: "", standard: "", ultimate: "" },
 
   // Kayan şeritteki gerçek takımlar / oyuncular (img boşsa baş harfler görünür)
   teams: [
