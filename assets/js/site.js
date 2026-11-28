@@ -1,4 +1,4 @@
-/* Artificial Tool — site davranışları (dil, menü, video, hub'lar, galeri, talep formu) */
+/* Artificial Tool — site davranışları v7 (dil, menü, video, CaptureUV, hub şeritleri, galeri, talep formu) */
 (function () {
   "use strict";
   const S = window.SITE || {};
@@ -11,15 +11,22 @@
     ["tr", "Türkçe"], ["en", "English"], ["es", "Español"], ["de", "Deutsch"], ["fr", "Français"],
     ["it", "Italiano"], ["pt", "Português"], ["nl", "Nederlands"], ["pl", "Polski"], ["ar", "العربية"],
   ];
-  // [anahtar, açıldığı sürüm, (varsa) tamamının açıldığı sürüm]
+  // Sürüm şeritleri: [anahtar, açıldığı sürüm, (varsa) tamamının açıldığı sürüm]
+  // (programdaki pages.py / edition_gate.py ile aynı)
   const HUBS = [
     ["league", "lite"], ["tournament", "lite"], ["team", "lite"], ["player", "lite"], ["manager", "lite"], ["referee", "lite"],
     ["transfer", "lite"], ["locale", "lite"], ["db", "lite"],
     ["kits", "standard"], ["crossdata", "standard"], ["io", "standard"], ["cranium", "standard"], ["scripts", "standard"],
-    ["realism", "standard"], ["gameplay", "standard"],
+    ["realism", "standard"], ["gameplay", "standard"], ["unlock", "standard"], ["modpack", "standard"],
     ["face", "standard", "ultimate"], ["stadium", "standard", "ultimate"],
-    ["compdata", "ultimate"], ["career", "ultimate"],
+    ["capture", "ultimate"], ["hair", "ultimate"], ["broadcast", "ultimate"], ["compdata", "ultimate"], ["career", "ultimate"],
   ];
+  // "Yakında" iken tamamlananlar (Yeni hazır şeridi)
+  const DONE = ["capture", "hair", "career", "broadcast", "unlock"];
+  // CaptureUV açıları (programdaki SLOT_GRID düzeni)
+  const SLOTS = [["lf", 0, 0], ["front", 0, 1], ["rf", 0, 2], ["left", 1, 0], ["chin", 1, 1], ["right", 1, 2],
+    ["lb", 2, 0], ["back", 2, 1], ["rb", 2, 2], ["top", 3, 1]];
+  const SLOT_YAW = {front: 0, lf: -40, rf: 40, left: -90, right: 90, lb: -135, rb: 135, back: 180, top: 0, chin: 0};
 
   let lang = "tr";
   function t(key) {
@@ -43,14 +50,19 @@
   function apply() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    $$("[data-i18n]").forEach(el => { const v = t(el.dataset.i18n); if (typeof v === "string" && v) el.textContent = v; });
+    $$("[data-i18n]").forEach(el => {
+      let v = t(el.dataset.i18n);
+      if (typeof v !== "string" || !v) return;
+      if (/\.no$/.test(el.dataset.i18n)) v = v.replace(/^\s*\d+\s*·\s*/, "");   // numara ayrı yazılır
+      el.textContent = v;
+    });
     $$("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     $("#lang-cur").textContent = lang.toUpperCase();
     $$("#lang-list button").forEach(b => b.setAttribute("aria-current", String(b.dataset.l === lang)));
     const hot = $(".plan.hot"); if (hot) hot.dataset.hot = t("plan.hot");
     if (t("meta.title")) document.title = t("meta.title");
     const md = $('meta[name="description"]'); if (md && t("meta.desc")) md.content = t("meta.desc");
-    renderHubs(); renderPlans(); renderShots(); renderFaq(); togglePayer();
+    renderHubs(); renderDone(); renderSlots(); renderPlans(); renderShots(); renderFaq(); togglePayer();
     document.dispatchEvent(new CustomEvent("at:lang", {detail: lang}));
   }
 
@@ -96,14 +108,11 @@
       dl.removeAttribute("href"); dl.classList.add("off"); dl.setAttribute("aria-disabled", "true");
       const sp = dl.querySelector("[data-i18n]"); if (sp) sp.dataset.i18n = "cta.dlSoon";
     }
-    $$("[data-bmc]").forEach(a => {
-      const u = (S.bmcLinks || {})[a.dataset.bmc] || S.bmc || "";
-      if (!u || /KULLANICIADIN/.test(u)) a.style.display = "none"; else a.href = u;   // bağlantı girilmemiş
-    });
+    $$("[data-bmc]").forEach(a => { a.href = (S.bmcLinks || {})[a.dataset.bmc] || S.bmc || "#"; });
     if (S.sales === false) {                 // ücretli sürüm satışı kapalı → "yakında"
       $$("[data-bmc]").forEach(a => { a.removeAttribute("href"); a.classList.add("off"); a.setAttribute("aria-disabled", "true"); a.dataset.i18n = "plan.soon"; });
-      $$("[data-pick]").forEach(a => { a.style.display = "none"; });
-      $$("#req-form input[name=edition]").forEach(r => { r.disabled = true; });
+      $$("[data-pick=standard],[data-pick=ultimate]").forEach(a => { a.style.display = "none"; });
+      $$("#req-form input[name=edition]").forEach(r => { if (r.value !== "lite") { r.disabled = true; r.checked = false; } else r.checked = true; });
     }
     $$("[data-pick]").forEach(a => a.addEventListener("click", () => {
       const r = $(`#req-form input[name=edition][value=${a.dataset.pick}]`);
@@ -142,26 +151,71 @@
     };
   }
 
-  // ------------------------------------------------------------ hub'lar
-  let hubFilter = "";
+  // ------------------------------------------------------------ hub'lar (sürüm şeritleri)
+  function edName(e) { return {lite: "Lite", standard: t("ed.standard"), ultimate: "Ultimate"}[e] || e; }
+  function hubCard(k, ed, full, extra) {
+    const tags = t(`h.${k}.tags`);
+    const badge = full ? `${edName(ed)} · ${edName(full)}` : edName(ed);
+    return `<article class="hub${extra ? " " + extra : ""}">
+      <header><h3>${esc(t(`h.${k}.t`))}</h3><span class="ed ${full || ed}">${esc(badge)}</span></header>
+      <p>${esc(t(`h.${k}.p`))}</p>
+      ${tags ? `<ul>${tags.split("·").map(s => `<li>${esc(s.trim())}</li>`).join("")}</ul>` : ""}</article>`;
+  }
   function renderHubs() {
-    const edName = {lite: "Lite", standard: t("ed.standard"), ultimate: "Ultimate", soon: t("tag.soon")};
-    $("#hubs").innerHTML = HUBS.map(([k, ed, full]) => {
-      const tags = t(`h.${k}.tags`);
-      const show = !hubFilter || hubFilter === ed || hubFilter === full;
-      const badge = full ? `${edName[ed]} · ${edName[full]}` : edName[ed];
-      return `<article class="hub ${show ? "" : "hide"}">
-        <header><h3>${esc(t(`h.${k}.t`))}</h3><span class="ed ${full || ed}">${esc(badge)}</span></header>
-        <p>${esc(t(`h.${k}.p`))}</p>
-        ${tags ? `<ul>${tags.split("·").map(s => `<li>${esc(s.trim())}</li>`).join("")}</ul>` : ""}</article>`;
+    const box = $("#lanes"); if (!box) return;
+    box.innerHTML = ["lite", "standard", "ultimate"].map((ed, i) => {
+      const list = HUBS.filter(h => h[1] === ed || (ed === "ultimate" && h[2] === "ultimate" && h[1] !== "ultimate"));
+      const rows = list.map(([k, e, full]) => {
+        const partial = full && ed !== full;         // Standart'ta kısmen açık
+        return `<li><b>${esc(t(`h.${k}.t`))}</b>${partial ? `<em>→ ${esc(edName(full))}</em>` : ""}<span>${esc(t(`h.${k}.p`))}</span></li>`;
+      }).join("");
+      return `<div class="lane ${ed} rv is-in">
+        <header><span class="ed ${ed}">${esc(edName(ed))}</span><b>${list.length}</b></header>
+        <h3>${esc(t("lane." + ed))}</h3>
+        ${i ? `<p class="inc">${esc(t("lane.inc"))}</p>` : ""}
+        <ul>${rows}</ul></div>`;
     }).join("");
   }
-  function hubFilters() {
-    $("#hub-filters").onclick = e => {
-      const b = e.target.closest("[data-ed]"); if (!b) return;
-      hubFilter = b.dataset.ed;
-      $$("#hub-filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      renderHubs();
+  function renderDone() {
+    const box = $("#done"); if (!box) return;
+    box.innerHTML = DONE.map((k, i) => {
+      const h = HUBS.find(x => x[0] === k) || [k, "ultimate"];
+      return `<article class="hub dn${i === 0 ? " lead" : ""}">
+        <span class="ok"><svg><use href="#i-check"/></svg>${esc(t("tag.done"))}</span>
+        <header><h3>${esc(t(`h.${k}.t`))}</h3><span class="ed ${h[2] || h[1]}">${esc(edName(h[2] || h[1]))}</span></header>
+        <p>${esc(t(`h.${k}.p`))}</p>
+        ${i === 0 ? `<a class="more" href="#captureuv">CaptureUV <svg><use href="#i-arrow"/></svg></a>` : ""}</article>`;
+    }).join("");
+  }
+
+  // ------------------------------------------------------------ CaptureUV
+  function renderSlots() {
+    const box = $("#slots"); if (!box) return;
+    box.innerHTML = SLOTS.map(([k, r, c]) => {
+      const yaw = SLOT_YAW[k], tilt = k === "top" ? -1 : k === "chin" ? 1 : 0;
+      return `<div class="slot s-${k}" style="grid-row:${r + 1};grid-column:${c + 1}">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><g style="transform:rotate(${yaw}deg);transform-origin:20px 22px">
+        <circle cx="20" cy="22" r="10" class="hd"/><path d="M20 12 l-3.2 -4.4 h6.4z" class="ns"/></g>
+        ${tilt ? `<path d="${tilt < 0 ? "M20 3v6m-3-3 3 3 3-3" : "M20 39v-6m-3 3 3-3 3 3"}" class="ar"/>` : ""}</svg>
+        <span>${esc(t("sl." + k))}</span></div>`;
+    }).join("");
+  }
+  function cuv() {
+    const seg = $("#view-seg"), st = $("#view-stage");
+    if (seg && st) seg.onclick = e => {
+      const b = e.target.closest("[data-v]"); if (!b) return;
+      $$("[data-v]", seg).forEach(x => x.setAttribute("aria-selected", String(x === b)));
+      $$("img[data-v]", st).forEach(im => im.classList.toggle("on", im.dataset.v === b.dataset.v));
+    };
+    const box = $("#cuv-video"); if (!box) return;
+    const C = S.captureuv || {};
+    const yt = ytId(C.youtube);
+    box.querySelector(".play").onclick = () => {
+      if (yt) {
+        box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&hl=${lang}" title="CaptureUV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      } else {
+        box.innerHTML = `<video src="${esc(C.video || "assets/captureuv/trailer.mp4")}" poster="${esc(C.poster || "assets/captureuv/poster.jpg")}" controls autoplay playsinline preload="auto"></video>`;
+      }
     };
   }
 
@@ -172,11 +226,12 @@
       ul.innerHTML = items.map((x, i) => `<li class="${i === 0 && ul.dataset.list !== "pl.lite" ? "inc" : ""}">${esc(x)}</li>`).join("");
     });
     const P = S.prices || {};
-    ["lite", "standard", "ultimate"].forEach(k => {
+    ["standard", "ultimate"].forEach(k => {
       const el = $(`[data-price="${k}"]`);
       if (el) el.innerHTML = P[k] ? `${esc(P[k])} <small>${esc(t("plan.once"))}</small>` : `<small>${esc(t("plan.seeBmc"))}</small>`;
-      $$(`[data-price-mini="${k}"]`).forEach(s => { s.textContent = S.sales === false ? t("f.paidSoon") : (P[k] ? P[k] + " " + t("plan.once") : t("plan.paidShort")); });
+      $$(`[data-price-mini="${k}"]`).forEach(s => { s.textContent = S.sales === false ? t("f.paidSoon") : (P[k] || t("plan.paidShort")); });
     });
+    if (P.lite) $('[data-price="lite"]').textContent = P.lite;
   }
 
   // ------------------------------------------------------------ görüntüler
@@ -235,37 +290,16 @@
 
   // ------------------------------------------------------------ SSS
   function renderFaq() {
-    const qa = t("faq") || [];
+    const qa = [...(t("faq.cuv") || []), ...(t("faq") || [])];
     $("#faq").innerHTML = qa.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
   }
 
   // ------------------------------------------------------------ talep formu
   function edition() { const r = $("#req-form input[name=edition]:checked"); return r ? r.value : "ultimate"; }
-  function kind() { const r = $("#req-form input[name=kind]:checked"); return r ? r.value : "new"; }
-  function needsKey() { return kind() === "renew" || kind() === "upgrade"; }
-  function togglePayer() {
-    const f = $("#f-renew"); if (f) f.style.display = needsKey() ? "" : "none";
-    const h = $("#renew_hint");
-    if (h) { const k = kind() === "upgrade" ? "f.upgradeHint" : "f.renewHint"; h.setAttribute("data-i18n", k); h.textContent = t(k) || h.textContent; }
-  }
-  // Buy Me a Coffee "Welcome note" bağlantısı: ?plan=lite|standard|ultimate[&renew=1]#talep
-  function fromWelcome() {
-    const q = new URLSearchParams(location.search), plan = (q.get("plan") || "").toLowerCase();
-    const renew = q.get("renew") === "1";
-    if (!["lite", "standard", "ultimate"].includes(plan) && !renew && q.get("upgrade") !== "1") return;
-    const r = plan && $(`#req-form input[name=edition][value=${plan}]`);
-    if (r && !r.disabled) r.checked = true;
-    const up = q.get("upgrade") === "1";
-    if (renew || up) { const k = $(`#req-form input[name=kind][value=${up ? "upgrade" : "renew"}]`); if (k) k.checked = true; }
-    togglePayer();
-    const msg = $("#form-msg"); if (msg) { msg.className = "form-msg ok"; msg.textContent = t("f.welcome"); }
-    setTimeout(() => { const s = $("#talep"); if (s) s.scrollIntoView({behavior: "smooth", block: "start"}); }, 400);
-  }
+  function togglePayer() { const f = $("#f-payer"); if (f) f.style.display = edition() === "lite" ? "none" : ""; }
   function form() {
     const f = $("#req-form"), msg = $("#form-msg"), send = $("#f-send");
-    f.addEventListener("change", e => { if (e.target.name === "edition" || e.target.name === "kind") togglePayer(); });
-    togglePayer();
-    fromWelcome();
+    f.addEventListener("change", e => { if (e.target.name === "edition") togglePayer(); });
     const err = k => { msg.className = "form-msg err"; msg.textContent = t("err." + k) || t("err.GENERIC"); };
     f.addEventListener("submit", async e => {
       e.preventDefault();
@@ -275,20 +309,14 @@
       const payer = $("#payer").value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return err("BAD_EMAIL");
       if (email.toLowerCase() !== email2.toLowerCase()) return err("MISMATCH");
-      if (!payer) return err("NO_PAYER");
-      const bmc_email = ($("#bmc_email") ? $("#bmc_email").value.trim() : "");
-      if (bmc_email && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(bmc_email)) return err("BAD_BMC_EMAIL");
-      const renew = needsKey() ? $("#renew_key").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
-      if (needsKey() && renew.length !== 20) return err("BAD_KEY");
-      const renew_key = renew ? renew.match(/.{5}/g).join("-") : "";
-      const upgrade = kind() === "upgrade";
+      if (ed !== "lite" && !payer) return err("NO_PAYER");
       if (!$("#consent").checked) return err("CONSENT");
       send.disabled = true; send.querySelector("span").textContent = t("f.sending");
       try {
         const res = await fetch((S.api || "").replace(/\/+$/, "") + "/v1/request", {
           method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
           body: JSON.stringify({edition: ed, email, payer, ref: $("#ref").value.trim(), discord: $("#discord").value.trim(),
-            note: $("#note").value.trim(), lang, website: f.website.value, renew_key, upgrade, bmc_email})});
+            note: $("#note").value.trim(), lang, website: f.website.value})});
         const r = await res.json();
         if (!r.ok) throw new Error(r.error || "GENERIC");
         f.innerHTML = `<div class="done"><span class="pill"><b>OK</b>${esc(t("f.okTitle"))}</span><b class="grad-text mono">${esc(r.code)}</b><p class="muted">${esc(t("f.okText"))}</p></div>`;
@@ -312,7 +340,7 @@
   // Türkçe sayfada büyük harfe çevrilen başlıklarda yabancı adlar "LİTE", "KİTS" olmasın:
   // bu kelimeleri lang="en" ile sar (yalnız i harfi içeren yabancı adlar).
   const EN_WORDS = ["Lite", "Ultimate", "Kits", "Cranium", "Scripts", "Artificial", "ArtFaceial", "Editor", "Realism", "Studio", "Tifo",
-    "Stadium", "Hair", "Rating", "Import", "Premier", "League", "LaLiga", "Liga", "Real", "Madrid", "Borussia", "Bayern", "Juventus", "Inter",
+    "Stadium", "Hair", "Rating", "Wireframe", "Unlock", "Import", "Premier", "League", "LaLiga", "Liga", "Real", "Madrid", "Borussia", "Bayern", "Juventus", "Inter",
     "Paris", "Saint", "Germain", "City", "Liverpool", "Kylian", "Erling", "Florian", "Wirtz", "Vitinha", "Victor", "Osimhen", "Muriqi",
     "Cristiano", "Mohamed", "Mikel", "Arteta", "Cruijff", "Brasil", "Napoli", "Serie", "Ligue", "Bundesliga", "Eredivisie", "Champions",
     "Mbappé", "Vlahović", "Dušan", "Saka", "Haaland", "Salah", "Nassr", "Mallorca", "Gameplay", "Comp", "Hub", "Tool", "Launcher"];
@@ -340,7 +368,7 @@
   try { new MutationObserver(queueEn).observe(document.body, {childList: true, subtree: true, characterData: true}); } catch (e) { /* eski tarayıcı */ }
 
   lang = pickLang();
-  buildLang(); buildNav(); links(); marquee(); hubFilters(); lightbox(); form();
+  buildLang(); buildNav(); links(); marquee(); lightbox(); form(); cuv();
   apply(); video(); reveal(); queueEn();
 
   // 3D modülü (CDN) yüklenemezse vitrinde hata göster

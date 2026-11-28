@@ -13,28 +13,29 @@ window.SITE = {
   // Tanıtım videosu: YouTube bağlantısını aynen yapıştır (youtu.be/..., youtube.com/watch?v=...) ya da yalnız kimliği.
   // Boş bırakırsan "Video yakında" görünür.
   youtube: "https://www.youtube.com/watch?v=ZDJc6U62_gk",
-  videoPoster: "assets/screens/1.png",
+  videoPoster: "assets/screens/1.jpg",
+
+  // CaptureUV fragmanı (CaptureUV bölümü). youtube doluysa o oynar; boşsa sitedeki mp4 oynar.
+  captureuv: {
+    youtube: "",
+    video: "assets/captureuv/trailer.mp4",
+    poster: "assets/captureuv/poster.jpg",
+  },
 
   // Lisans sunucusu (kod talepleri buraya gider → lisans paneli → Talepler)
   api: "https://api.artificialtool.org",
 
   // Bağlantılar
-  launcher: "",                                  // ArtificialLauncher.exe indirme adresi (boşsa düğme "Launcher yakında" der)
-  sales: true,                                   // false → satın alım "Yakında" (kod talebi kapalı)
-  bmc: "https://buymeacoffee.com/fcartificialtool",  // Buy Me a Coffee sayfan
+  launcher: "https://github.com/BADCNFACES/ArtificialTool/releases/download/ArtificialToolLauncher/ArtificialLauncher.exe",                                  // ArtificialLauncher.exe indirme adresi (boşsa düğme "Launcher yakında" der)
+  sales: false,                                  // false → Standart / Ultimate satın alımı "Yakında" (açınca true yap)
+  bmc: "https://buymeacoffee.com/KULLANICIADIN",  // Buy Me a Coffee sayfan
   discord: "https://discord.gg/xuCJgxppgK",
   x: "https://x.com/Artificialtool",
 
-  // Aylık abonelik fiyatları (görünen metin; sitede "/ ay" eklenir)
-  prices: { lite: "1 €", standard: "10 €", ultimate: "25 €" },
-  // Her sürümün Buy Me a Coffee ÜYELİK bağlantısı (Memberships → seviye → paylaş bağlantısı).
-  // Boşsa yukarıdaki bmc. "KULLANICIADIN" kalırsa ödeme düğmeleri gizlenir.
-  bmcLinks: { lite: "https://buymeacoffee.com/fcartificialtool/membership", standard: "https://buymeacoffee.com/fcartificialtool/membership", ultimate: "https://buymeacoffee.com/fcartificialtool/membership" },
-  // Buy Me a Coffee üyelik seviyelerinin "Welcome note" kısmına koyacağın bağlantılar
-  // (form o sürüm seçili açılır):
-  //   Lite     → https://www.artificialtool.org/?plan=lite#talep
-  //   Standart → https://www.artificialtool.org/?plan=standard#talep
-  //   Ultimate → https://www.artificialtool.org/?plan=ultimate#talep
+  // Sürüm fiyatları (görünen metin). Boş bırakırsan fiyat gösterilmez.
+  prices: { lite: "", standard: "", ultimate: "" },
+  // Ücretli sürümlerin Buy Me a Coffee bağlantıları (boşsa yukarıdaki bmc)
+  bmcLinks: { standard: "", ultimate: "" },
 
   // Kayan şeritteki gerçek takımlar / oyuncular (img boşsa baş harfler görünür)
   teams: [
