@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -139,10 +139,6 @@
           <li><b>03</b><div><h3 data-i18n="cp3.t">4K doku ve temizlik</h3><p data-i18n="cp3.p"></p></div></li>
           <li><b>04</b><div><h3 data-i18n="cp4.t">Oyuna aktar</h3><p data-i18n="cp4.p"></p></div></li>
         </ol>
-        <div class="angles">
-          <h4 data-i18n="cuv.ang.t">10 açı, tek kafa</h4>
-          <div class="chips" id="slots"></div>
-        </div>
       </div>
       <div class="cuv-view rv">
         <div class="views-top">
@@ -159,15 +155,6 @@
           <img data-v="tex" class="on" src="assets/captureuv/tex.jpg" alt="">
           <span class="view-tag">Francesco Pio Esposito</span>
         </div>
-      </div>
-    </div>
-
-    <div class="cuv-maps rv">
-      <h3 data-i18n="cuv.maps.t">Oyunun istediği haritalar</h3>
-      <div class="maps-row">
-        <figure class="map"><img src="assets/captureuv/albedo.jpg" alt=""><figcaption data-i18n="mp.albedo">Albedo · 4K</figcaption></figure>
-        <figure class="map"><img src="assets/captureuv/normal.jpg" alt=""><figcaption data-i18n="mp.normal">Normal</figcaption></figure>
-        <figure class="map"><img src="assets/captureuv/spec.jpg" alt=""><figcaption data-i18n="mp.spec">Specmask</figcaption></figure>
       </div>
     </div>
 
@@ -236,15 +223,12 @@
       <h2 data-i18n="shots.title">Programdan görüntüler</h2>
       <p data-i18n="shots.lead"></p>
     </div>
-    <div class="gallery rv" id="gallery">
-      <div class="g-main">
-        <button type="button" class="g-nav prev" aria-label="‹">‹</button>
-        <figure class="g-frame" id="g-frame"><img id="g-img" alt=""></figure>
-        <button type="button" class="g-nav next" aria-label="›">›</button>
-        <span class="g-count" id="g-count"></span>
-      </div>
-      <div class="g-strip" id="shots"></div>
+    <div class="slider rv" id="gallery">
+      <button type="button" class="g-nav prev" aria-label="‹">‹</button>
+      <div class="track" id="shots"></div>
+      <button type="button" class="g-nav next" aria-label="›">›</button>
     </div>
+    <div class="dots" id="g-dots"></div>
   </div>
 </section>
 
@@ -306,6 +290,7 @@
         <div class="s"><b>3</b><div><h4 data-i18n="rs3.t">Anahtarın e-postada</h4><p data-i18n="rs3.p"></p></div></div>
       </div>
       <form class="box rv" id="req-form" novalidate>
+        <div class="closed f full" id="f-closed" hidden><b data-i18n="plan.soon">Satın alım yakında</b><span data-i18n="f.closed"></span></div>
         <div class="f full"><label data-i18n="f.edition">Hangi sürüm?</label>
           <div class="eds">
             <label><input type="radio" name="edition" value="lite"><span><b>Lite</b><small data-price-mini="lite"></small></span></label>
@@ -374,10 +359,10 @@
   <div><img id="lb-img" alt=""><p id="lb-cap"></p></div>
 </div>
 
-<script src="assets/js/config.js?v=7"></script>
-<script src="assets/js/i18n.js?v=7"></script>
-<script src="assets/js/i18n-cuv.js?v=7"></script>
-<script src="assets/js/site.js?v=7"></script>
+<script src="assets/js/config.js?v=8"></script>
+<script src="assets/js/i18n.js?v=8"></script>
+<script src="assets/js/i18n-cuv.js?v=8"></script>
+<script src="assets/js/site.js?v=8"></script>
 <script type="module" src="assets/js/viewer.js?v=5"></script>
 </body>
 </html>

@@ -518,6 +518,7 @@
   });
   /* ---- v7.1: Oyununu kur başlığı, aylık üyelik fiyatları, Broadcast / Career yakında, SSS ---- */
   A("tr", {
+    "f.closed": "Satın alımlar çok yakında açılıyor. Açıldığında Discord ve X'ten duyuracağız.",
     "lane.ultimate": "CaptureUV dahil her şey",
     "meta.desc": "EA Sports FC 27 için kadro, forma, stadyum ve yüz editörü. CaptureUV ile birkaç fotoğraftan oyuna hazır 3D yüz; oyunun kendi modelleri, 10 dil, otomatik güncellenen launcher.",
     "hero.lead": "EA Sports FC 27 kadrolarını lig, takım, oyuncu, forma, stadyum ve yüz hub'larıyla düzenle. CaptureUV ile birkaç fotoğraftan oyuna hazır yüz çıkar. Kurulum ve güncellemeler launcher'ın işi.",
@@ -553,6 +554,7 @@
     ],
   });
   A("en", {
+    "f.closed": "Purchases open very soon. We'll announce it on Discord and X.",
     "lane.ultimate": "Everything, including CaptureUV",
     "meta.desc": "Squad, kit, stadium and face editor for EA Sports FC 27. CaptureUV turns a few photos into a game-ready 3D face. The game's own models, 10 languages, a self-updating launcher.",
     "hero.lead": "Edit EA Sports FC 27 squads with league, team, player, kit, stadium and face hubs. Build a game-ready face from a few photos with CaptureUV. Installs and updates are the launcher's job.",
@@ -588,6 +590,7 @@
     ],
   });
   A("es", {
+    "f.closed": "Las compras abren muy pronto. Lo anunciaremos en Discord y X.",
     "lane.ultimate": "Todo, incluido CaptureUV",
     "meta.desc": "Editor de plantillas, equipaciones, estadios y caras para EA Sports FC 27. CaptureUV convierte unas fotos en una cara 3D lista para el juego.",
     "hero.lead": "Edita plantillas de EA Sports FC 27 con hubs de ligas, equipos, jugadores, equipaciones, estadios y caras. Crea una cara lista para el juego a partir de unas fotos con CaptureUV.",
@@ -623,6 +626,7 @@
     ],
   });
   A("de", {
+    "f.closed": "Käufe sind bald möglich. Wir kündigen es auf Discord und X an.",
     "lane.ultimate": "Alles, inklusive CaptureUV",
     "meta.desc": "Kader-, Trikot-, Stadion- und Gesichtseditor für EA Sports FC 27. CaptureUV macht aus wenigen Fotos ein spielfertiges 3D-Gesicht.",
     "hero.lead": "Bearbeite EA Sports FC 27-Kader mit Liga-, Team-, Spieler-, Trikot-, Stadion- und Gesichts-Hubs. Mit CaptureUV wird aus ein paar Fotos ein spielfertiges Gesicht.",
@@ -658,6 +662,7 @@
     ],
   });
   A("fr", {
+    "f.closed": "Les achats ouvrent très bientôt. Nous l'annoncerons sur Discord et X.",
     "lane.ultimate": "Tout, CaptureUV inclus",
     "meta.desc": "Éditeur d'effectifs, maillots, stades et visages pour EA Sports FC 27. CaptureUV transforme quelques photos en visage 3D prêt pour le jeu.",
     "hero.lead": "Modifiez les effectifs d'EA Sports FC 27 avec les hubs ligue, équipe, joueur, maillot, stade et visage. Créez un visage prêt pour le jeu à partir de quelques photos avec CaptureUV.",
@@ -693,6 +698,7 @@
     ],
   });
   A("it", {
+    "f.closed": "Gli acquisti aprono a breve. Lo annunceremo su Discord e X.",
     "lane.ultimate": "Tutto, CaptureUV incluso",
     "meta.desc": "Editor di rose, maglie, stadi e volti per EA Sports FC 27. CaptureUV trasforma poche foto in un volto 3D pronto per il gioco.",
     "hero.lead": "Modifica le rose di EA Sports FC 27 con gli hub di campionati, squadre, giocatori, maglie, stadi e volti. Con CaptureUV crei un volto pronto per il gioco da poche foto.",
@@ -728,6 +734,7 @@
     ],
   });
   A("pt", {
+    "f.closed": "As compras abrem em breve. Vamos avisar no Discord e no X.",
     "lane.ultimate": "Tudo, incluindo o CaptureUV",
     "meta.desc": "Editor de elencos, uniformes, estádios e rostos para EA Sports FC 27. O CaptureUV transforma algumas fotos em um rosto 3D pronto para o jogo.",
     "hero.lead": "Edite elencos do EA Sports FC 27 com hubs de ligas, times, jogadores, uniformes, estádios e rostos. Crie um rosto pronto para o jogo a partir de algumas fotos com o CaptureUV.",
@@ -763,6 +770,7 @@
     ],
   });
   A("nl", {
+    "f.closed": "Aankopen gaan binnenkort open. We kondigen het aan op Discord en X.",
     "lane.ultimate": "Alles, inclusief CaptureUV",
     "meta.desc": "Editor voor selecties, tenues, stadions en gezichten in EA Sports FC 27. CaptureUV maakt van een paar foto's een speelklaar 3D-gezicht.",
     "hero.lead": "Bewerk EA Sports FC 27-selecties met hubs voor competities, teams, spelers, tenues, stadions en gezichten. Maak met CaptureUV een speelklaar gezicht van een paar foto's.",
@@ -798,6 +806,7 @@
     ],
   });
   A("pl", {
+    "f.closed": "Zakupy wkrótce ruszą. Ogłosimy to na Discordzie i X.",
     "lane.ultimate": "Wszystko, z CaptureUV",
     "meta.desc": "Edytor składów, strojów, stadionów i twarzy do EA Sports FC 27. CaptureUV zamienia kilka zdjęć w gotową do gry twarz 3D.",
     "hero.lead": "Edytuj składy EA Sports FC 27 w hubach lig, drużyn, zawodników, strojów, stadionów i twarzy. Z CaptureUV zrobisz gotową do gry twarz z kilku zdjęć.",
@@ -833,6 +842,7 @@
     ],
   });
   A("ar", {
+    "f.closed": "يُفتح الشراء قريبًا جدًا. سنعلن ذلك على Discord و X.",
     "lane.ultimate": "كل شيء، مع CaptureUV",
     "meta.desc": "محرر للتشكيلات والأطقم والملاعب والوجوه في EA Sports FC 27. يحوّل CaptureUV بضع صور إلى وجه ثلاثي الأبعاد جاهز للعبة.",
     "hero.lead": "عدّل تشكيلات EA Sports FC 27 عبر مراكز الدوريات والفرق واللاعبين والأطقم والملاعب والوجوه. واصنع وجهًا جاهزًا للعبة من بضع صور مع CaptureUV.",

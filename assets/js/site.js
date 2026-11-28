@@ -111,10 +111,15 @@
       const sp = dl.querySelector("[data-i18n]"); if (sp) sp.dataset.i18n = "cta.dlSoon";
     }
     $$("[data-bmc]").forEach(a => { a.href = (S.bmcLinks || {})[a.dataset.bmc] || S.bmc || "#"; });
-    if (S.sales === false) {                 // ücretli sürüm satışı kapalı → "yakında"
+    if (S.sales === false) {                 // satın alım kapalı → "yakında" (her sürüm aylık üyelik)
       $$("[data-bmc]").forEach(a => { a.removeAttribute("href"); a.classList.add("off"); a.setAttribute("aria-disabled", "true"); a.dataset.i18n = "plan.soon"; });
-      $$("[data-pick=standard],[data-pick=ultimate]").forEach(a => { a.style.display = "none"; });
-      $$("#req-form input[name=edition]").forEach(r => { if (r.value !== "lite") { r.disabled = true; r.checked = false; } else r.checked = true; });
+      $$("[data-pick]").forEach(a => { a.style.display = "none"; });
+      const f = $("#req-form");
+      if (f) {
+        f.classList.add("is-closed");
+        $$("input, textarea, button", f).forEach(x => { x.disabled = true; });
+        const c = $("#f-closed"); if (c) c.hidden = false;
+      }
     }
     $$("[data-pick]").forEach(a => a.addEventListener("click", () => {
       const r = $(`#req-form input[name=edition][value=${a.dataset.pick}]`);
@@ -233,7 +238,7 @@
       const el = $(`[data-price="${k}"]`);
       if (el) el.innerHTML = P[k] ? `${esc(P[k])} <small>${esc(t("plan.month"))}</small>` : `<small>${esc(t("plan.seeBmc"))}</small>`;
       $$(`[data-price-mini="${k}"]`).forEach(s => {
-        s.textContent = S.sales === false && k !== "lite" ? t("f.paidSoon") : (P[k] ? `${P[k]} ${t("plan.month")}` : t("plan.paidShort"));
+        s.textContent = P[k] ? `${P[k]} ${t("plan.month")}` : t("plan.paidShort");
       });
     });
   }
@@ -256,6 +261,8 @@
     }
     return out;
   }
+  // görüntüler: kaydırmalı slayt (oklar, noktalar, kendiliğinden ilerler)
+  let gTimer = null;
   function renderShots() {
     const box = $("#shots"); if (!box) return;
     if (shotsFound === null) {
@@ -266,34 +273,52 @@
     shots = shotsFound;
     $("#goruntuler").hidden = !shots.length;
     if (!shots.length) return;
-    box.innerHTML = shots.map((src, i) =>
-      `<button type="button" class="g-th" data-i="${i}" aria-label="${i + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("");
-    gShow(cur);
+    if (box.children.length !== shots.length) {
+      box.innerHTML = shots.map((src, i) =>
+        `<figure class="slide" data-i="${i}"><img src="${esc(src)}" alt="" loading="${i < 3 ? "eager" : "lazy"}"></figure>`).join("");
+      $("#g-dots").innerHTML = shots.map((_, i) => `<button type="button" data-d="${i}" aria-label="${i + 1}"></button>`).join("");
+    }
+    gDots();
   }
-  function gShow(i) {
-    if (!shots.length) return;
-    cur = (i + shots.length) % shots.length;
-    const img = $("#g-img"); if (img) img.src = shots[cur];
-    const c = $("#g-count"); if (c) c.textContent = `${cur + 1} / ${shots.length}`;
-    $$("#shots .g-th").forEach((b, k) => b.classList.toggle("on", k === cur));
-    const th = $(`#shots .g-th[data-i="${cur}"]`);
-    if (th) { const st = $("#shots"); st.scrollTo({left: th.offsetLeft - st.clientWidth / 2 + th.clientWidth / 2, behavior: "smooth"}); }
+  function gIndex() {
+    const box = $("#shots"), sl = box.children[0];
+    if (!sl) return 0;
+    const step = sl.getBoundingClientRect().width + 12;
+    return Math.round(Math.abs(box.scrollLeft) / step);
+  }
+  function gGo(i) {
+    const box = $("#shots"), n = shots.length; if (!n) return;
+    cur = (i + n) % n;
+    const sl = box.children[cur];
+    if (sl) box.scrollTo({left: sl.offsetLeft - box.offsetLeft - (box.clientWidth - sl.clientWidth) / 2, behavior: "smooth"});
+    gDots();
+  }
+  function gDots() { $$("#g-dots button").forEach((b, k) => b.classList.toggle("on", k === cur)); }
+  function gAuto(on) {
+    clearInterval(gTimer);
+    if (on && !matchMedia("(prefers-reduced-motion: reduce)").matches) gTimer = setInterval(() => gGo(cur + 1), 4500);
   }
   function lightbox() {
-    const lb = $("#lb");
-    const show = i => { if (!shots.length) return; gShow(i); $("#lb-img").src = shots[cur]; $("#lb-cap").textContent = `${cur + 1} / ${shots.length}`; lb.classList.add("on"); };
-    $("#shots").addEventListener("click", e => { const f = e.target.closest("[data-i]"); if (f) gShow(+f.dataset.i); });
-    $("#g-frame").addEventListener("click", () => show(cur));
-    $("#gallery .g-nav.prev").addEventListener("click", () => gShow(cur + (lang === "ar" ? 1 : -1)));
-    $("#gallery .g-nav.next").addEventListener("click", () => gShow(cur + (lang === "ar" ? -1 : 1)));
+    const lb = $("#lb"), box = $("#shots");
+    const show = i => { if (!shots.length) return; cur = (i + shots.length) % shots.length; $("#lb-img").src = shots[cur]; $("#lb-cap").textContent = `${cur + 1} / ${shots.length}`; lb.classList.add("on"); gAuto(false); };
+    box.addEventListener("click", e => { const f = e.target.closest("[data-i]"); if (f) show(+f.dataset.i); });
+    box.addEventListener("scroll", () => { clearTimeout(box._t); box._t = setTimeout(() => { cur = gIndex(); gDots(); }, 120); }, {passive: true});
+    $("#g-dots").addEventListener("click", e => { const d = e.target.closest("[data-d]"); if (d) { gGo(+d.dataset.d); gAuto(true); } });
+    const rtl = () => lang === "ar";
+    $("#gallery .g-nav.prev").addEventListener("click", () => { gGo(cur + (rtl() ? 1 : -1)); gAuto(true); });
+    $("#gallery .g-nav.next").addEventListener("click", () => { gGo(cur + (rtl() ? -1 : 1)); gAuto(true); });
+    const g = $("#gallery");
+    g.addEventListener("mouseenter", () => gAuto(false));
+    g.addEventListener("mouseleave", () => gAuto(true));
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => gAuto(es[0].isIntersecting && !lb.classList.contains("on"))).observe(g);
     lb.addEventListener("click", e => {
       if (e.target.closest(".prev")) return show(cur - 1);
       if (e.target.closest(".next")) return show(cur + 1);
-      if (e.target === lb || e.target.closest("[data-close]")) lb.classList.remove("on");
+      if (e.target === lb || e.target.closest("[data-close]")) { lb.classList.remove("on"); gGo(cur); gAuto(true); }
     });
     document.addEventListener("keydown", e => {
       if (!lb.classList.contains("on")) return;
-      if (e.key === "Escape") lb.classList.remove("on");
+      if (e.key === "Escape") { lb.classList.remove("on"); gAuto(true); }
       if (e.key === "ArrowRight") show(cur + (lang === "ar" ? -1 : 1));
       if (e.key === "ArrowLeft") show(cur + (lang === "ar" ? 1 : -1));
     });
