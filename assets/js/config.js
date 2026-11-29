@@ -33,10 +33,13 @@ window.SITE = {
   discord: "https://discord.gg/xuCJgxppgK",
   x: "https://x.com/Artificialtool",
 
-  // Aylık üyelik fiyatları (görünen metin; lisans sunucusundaki PRICES ile aynı). Boşsa fiyat gösterilmez.
-  prices: { lite: "1 €", standard: "10 €", ultimate: "25 €" },
+  // Üyelik fiyatları (görünen metin; lisans sunucusundaki PRICES ile aynı). Boşsa fiyat gösterilmez.
+  // ultimateplus = Ultimate Yıllık (250 € / yıl, CaptureUV 90 yüz + toplu mod)
+  prices: { lite: "1 €", standard: "10 €", ultimate: "25 €", ultimateplus: "250 €" },
+  // Dönem: "month" (aylık) ya da "year" (yıllık). Yazılmayan aylık sayılır.
+  periods: { ultimateplus: "year" },
   // Sürümlerin Buy Me a Coffee bağlantıları (boşsa yukarıdaki bmc)
-  bmcLinks: { lite: "", standard: "", ultimate: "" },
+  bmcLinks: { lite: "", standard: "", ultimate: "", ultimateplus: "" },
 
   // Kayan şeritteki gerçek takımlar / oyuncular (img boşsa baş harfler görünür)
   teams: [

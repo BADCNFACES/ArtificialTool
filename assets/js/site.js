@@ -121,10 +121,23 @@
         const c = $("#f-closed"); if (c) c.hidden = false;
       }
     }
-    $$("[data-pick]").forEach(a => a.addEventListener("click", () => {
+    $$("[data-pick]").forEach(a => a.addEventListener("click", e => {
       const r = $(`#req-form input[name=edition][value=${a.dataset.pick}]`);
-      if (r) { r.checked = true; togglePayer(); }
+      if (r) {
+        e.preventDefault();
+        r.checked = true; togglePayer();
+        const u = new URL(location.href);              // paylaşılabilir: ?plan=<sürüm>#talep
+        u.searchParams.set("plan", a.dataset.pick); u.hash = "talep";
+        history.replaceState(null, "", u);
+        const sec = $("#talep"); if (sec) sec.scrollIntoView({behavior: "smooth"});
+      }
     }));
+    // ?plan=<sürüm> ile gelince formda o sürüm seçili gelir (örn. ?plan=ultimateplus#talep)
+    const qp = new URLSearchParams(location.search).get("plan");
+    if (qp && /^[a-z]+$/.test(qp)) {
+      const r = $(`#req-form input[name=edition][value=${qp}]`);
+      if (r) { r.checked = true; togglePayer(); }
+    }
   }
 
   // ------------------------------------------------------------ kayan şerit
@@ -233,12 +246,13 @@
       const items = t(ul.dataset.list) || [];
       ul.innerHTML = items.map((x, i) => `<li class="${i === 0 && ul.dataset.list !== "pl.lite" ? "inc" : ""}">${esc(x)}</li>`).join("");
     });
-    const P = S.prices || {};
-    ["lite", "standard", "ultimate"].forEach(k => {
+    const P = S.prices || {}, PER = S.periods || {};
+    ["lite", "standard", "ultimate", "ultimateplus"].forEach(k => {
+      const per = t(PER[k] === "year" ? "plan.year" : "plan.month");
       const el = $(`[data-price="${k}"]`);
-      if (el) el.innerHTML = P[k] ? `${esc(P[k])} <small>${esc(t("plan.month"))}</small>` : `<small>${esc(t("plan.seeBmc"))}</small>`;
+      if (el) el.innerHTML = P[k] ? `${esc(P[k])} <small>${esc(per)}</small>` : `<small>${esc(t("plan.seeBmc"))}</small>`;
       $$(`[data-price-mini="${k}"]`).forEach(s => {
-        s.textContent = P[k] ? `${P[k]} ${t("plan.month")}` : t("plan.paidShort");
+        s.textContent = P[k] ? `${P[k]} ${per}` : t("plan.paidShort");
       });
     });
   }
@@ -331,7 +345,7 @@
   }
 
   // ------------------------------------------------------------ talep formu
-  function edition() { const r = $("#req-form input[name=edition]:checked"); return r ? r.value : "ultimate"; }
+  function edition() { const r = $("#req-form input[name=edition]:checked"); return r ? r.value : "ultimate"; }   // lite | standard | ultimate | ultimateplus
   function togglePayer() { const f = $("#f-payer"); if (f) f.style.display = ""; }   // her sürüm ücretli (aylık üyelik)
   function form() {
     const f = $("#req-form"), msg = $("#form-msg"), send = $("#f-send");

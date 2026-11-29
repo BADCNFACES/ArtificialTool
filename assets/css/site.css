@@ -279,12 +279,14 @@ html[dir=rtl] .hub .more svg{transform:scaleX(-1)}
 .lightbox .next{inset-inline-end:18px}
 
 /* ------------------------------------------------------------- sürümler */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
 .plan{border-radius:22px;border:1px solid var(--line);background:var(--bg2);padding:30px;display:flex;flex-direction:column;gap:18px}
 .plan header small{display:block;color:var(--mute);font-size:13.5px;margin-top:6px}
 .plan.hot{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--grad) border-box;border:1px solid transparent;position:relative;box-shadow:0 30px 80px -40px rgba(183,154,192,.6)}
 .plan.hot::after{content:attr(data-hot);position:absolute;top:-12px;inset-inline-start:30px;background:var(--grad);color:#141319;font:700 11px var(--f-mono);padding:5px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
-.plan h3{margin:0;font:700 40px/1 var(--f-head);text-transform:uppercase}
+.plan h3{margin:0;font:700 34px/1 var(--f-head);text-transform:uppercase}
+.plan h3 .per,.eds .per{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan{padding:26px}
 .plan .price{font:700 46px/1 var(--f-head)}
 .plan .price small{font:500 14px var(--f-body);color:var(--mute)}
 .plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
@@ -324,7 +326,7 @@ form.box{position:relative;border-radius:22px;border:1px solid var(--line);backg
 .in{height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--sunk);padding:0 14px;color:var(--text);font:inherit;font-size:15px;outline:none;transition:.2s;width:100%}
 textarea.in{height:auto;min-height:90px;padding:12px 14px;resize:vertical}
 .in:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(169,168,224,.12)}
-.eds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.eds{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .eds label{cursor:pointer}
 .eds input{position:absolute;opacity:0}
 .eds label>span{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--sunk)}
@@ -376,6 +378,7 @@ footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
 
 /* ------------------------------------------------------------- duyarlı */
 @media (max-width:1180px){
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav{display:none}
   .menu-btn{display:block}
   .nav.open{display:flex;flex-direction:column;position:absolute;top:66px;inset-inline:0;background:var(--bg);padding:14px 20px 20px;border-bottom:1px solid var(--line);justify-content:flex-start}

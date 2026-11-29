@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/site.css?v=9">
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -255,12 +255,19 @@
         <a class="btn" data-bmc="standard" target="_blank" rel="noopener" data-i18n="plan.pay">Buy Me a Coffee ile öde</a>
         <a class="btn sm" href="#talep" data-pick="standard" data-i18n="plan.paid">Ödedim, kod talep et</a>
       </div>
-      <div class="plan hot rv" data-plan="ultimate" data-hot="Tam paket">
+      <div class="plan rv" data-plan="ultimate">
         <header><h3>Ultimate</h3><small data-i18n="lane.ultimate">Yüz, yayın ve kariyer dahil her şey</small></header>
         <div class="price" data-price="ultimate"></div>
         <ul data-list="pl.ultimate"></ul>
-        <a class="btn pri" data-bmc="ultimate" target="_blank" rel="noopener" data-i18n="plan.pay">Buy Me a Coffee ile öde</a>
+        <a class="btn" data-bmc="ultimate" target="_blank" rel="noopener" data-i18n="plan.pay">Buy Me a Coffee ile öde</a>
         <a class="btn sm" href="#talep" data-pick="ultimate" data-i18n="plan.paid">Ödedim, kod talep et</a>
+      </div>
+      <div class="plan hot rv" data-plan="ultimateplus" data-hot="En avantajlı">
+        <header><h3>Ultimate <em class="per" data-i18n="ed.yearly">Yıllık</em></h3><small data-i18n="lane.ultimateplus">Yıllık öde: 90 yüz ve toplu mod</small></header>
+        <div class="price" data-price="ultimateplus"></div>
+        <ul data-list="pl.ultimateplus"></ul>
+        <a class="btn pri" data-bmc="ultimateplus" target="_blank" rel="noopener" data-i18n="plan.pay">Buy Me a Coffee ile öde</a>
+        <a class="btn sm" href="?plan=ultimateplus#talep" data-pick="ultimateplus" data-i18n="plan.paid">Ödedim, kod talep et</a>
       </div>
     </div>
     <p class="plans-note rv" data-i18n="plans.note"></p>
@@ -296,6 +303,7 @@
             <label><input type="radio" name="edition" value="lite"><span><b>Lite</b><small data-price-mini="lite"></small></span></label>
             <label><input type="radio" name="edition" value="standard"><span><b data-i18n="ed.standard">Standart</b><small data-price-mini="standard"></small></span></label>
             <label><input type="radio" name="edition" value="ultimate" checked><span><b>Ultimate</b><small data-price-mini="ultimate"></small></span></label>
+            <label><input type="radio" name="edition" value="ultimateplus"><span><b>Ultimate <em class="per" data-i18n="ed.yearly">Yıllık</em></b><small data-price-mini="ultimateplus"></small></span></label>
           </div></div>
         <div class="f full" id="f-payer"><label for="payer"><span data-i18n="f.payer">Buy Me a Coffee adın</span> <i>*</i></label>
           <input class="in" id="payer" name="payer" autocomplete="name" maxlength="80"><small data-i18n="f.payerHint"></small></div>
@@ -359,10 +367,11 @@
   <div><img id="lb-img" alt=""><p id="lb-cap"></p></div>
 </div>
 
-<script src="assets/js/config.js?v=10"></script>
+<script src="assets/js/config.js?v=11"></script>
 <script src="assets/js/i18n.js?v=8"></script>
 <script src="assets/js/i18n-cuv.js?v=8"></script>
-<script src="assets/js/site.js?v=8"></script>
+<script src="assets/js/i18n-plans.js?v=2"></script>
+<script src="assets/js/site.js?v=9"></script>
 <script type="module" src="assets/js/viewer.js?v=5"></script>
 </body>
 </html>
