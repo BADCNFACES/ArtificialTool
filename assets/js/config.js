@@ -39,7 +39,7 @@ window.SITE = {
   // Dönem: "month" (aylık) ya da "year" (yıllık). Yazılmayan aylık sayılır.
   periods: { ultimateplus: "year" },
   // Sürümlerin Buy Me a Coffee bağlantıları (boşsa yukarıdaki bmc)
-  bmcLinks: { lite: "", standard: "", ultimate: "", ultimateplus: "" },
+  bmcLinks: { lite: "https://buymeacoffee.com/fcartificialtool/membership", standard: "https://buymeacoffee.com/fcartificialtool/membership", ultimate: "https://buymeacoffee.com/fcartificialtool/membership", ultimateplus: "https://buymeacoffee.com/fcartificialtool/e/604000" },
 
   // Kayan şeritteki gerçek takımlar / oyuncular (img boşsa baş harfler görünür)
   teams: [
