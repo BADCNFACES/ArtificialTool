@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=9">
+<link rel="stylesheet" href="assets/css/site.css?v=10">
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -271,6 +271,7 @@
       </div>
     </div>
     <p class="plans-note rv" data-i18n="plans.note"></p>
+    <p class="plans-note rv"><a class="tk-link" href="#token" data-i18n="tk.plansLink">Ek CaptureUV tokenı: 5 € / token →</a></p>
 
     <div class="flow rv" id="nasil">
       <div class="flow-head"><b data-i18n="how.title">Dört adımda oyunda</b><span data-i18n="how.lead"></span></div>
@@ -321,11 +322,40 @@
   </div>
 </section>
 
+<!-- ============================================================ ek token -->
+<section id="token">
+  <div class="wrap">
+    <div class="req">
+      <div class="req-info rv">
+        <span class="no"><i>08</i><span data-i18n="tk.no">Ek token</span></span>
+        <h2 data-i18n="tk.title">Ek CaptureUV tokenı</h2>
+        <p class="req-lead" data-i18n="tk.lead"></p>
+        <div class="tk-price"><b class="grad-text">5 €</b><small data-i18n="tk.per">/ token</small>
+          <a class="btn pri sm" data-link="bmcTip" target="_blank" rel="noopener" data-i18n="tk.buy">Buy Me a Coffee'de token al</a></div>
+        <div class="s"><b>1</b><div><h4 data-i18n="tk.s1t">Token al</h4><p data-i18n="tk.s1p"></p></div></div>
+        <div class="s"><b>2</b><div><h4 data-i18n="tk.s2t">Talebi gönder</h4><p data-i18n="tk.s2p"></p></div></div>
+        <div class="s"><b>3</b><div><h4 data-i18n="tk.s3t">Tokenların yüklenir</h4><p data-i18n="tk.s3p"></p></div></div>
+      </div>
+      <form class="box rv" id="tk-form" novalidate>
+        <div class="f full"><label for="tk-key"><span data-i18n="tk.key">Lisans anahtarın</span> <i>*</i></label>
+          <input class="in mono" id="tk-key" maxlength="29" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false"></div>
+        <div class="f"><label for="tk-payer"><span data-i18n="tk.payer">Buy Me a Coffee adın</span> <i>*</i></label><input class="in" id="tk-payer" maxlength="80" autocomplete="name"></div>
+        <div class="f"><label for="tk-email"><span data-i18n="tk.email">E-posta adresin</span> <i>*</i></label><input class="in" id="tk-email" type="email" maxlength="120" autocomplete="email"></div>
+        <div class="f"><label for="tk-qty"><span data-i18n="tk.qty">Kaç token aldın?</span> <i>*</i></label><input class="in" id="tk-qty" type="number" min="1" max="100" value="1"></div>
+        <div class="f full"><label for="tk-note" data-i18n="f.note">Not</label><textarea class="in" id="tk-note" maxlength="500"></textarea></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-msg" id="tk-msg" role="status"></div>
+        <div class="f full"><button class="btn pri" type="submit" id="tk-send"><span data-i18n="tk.send">Token talebini gönder</span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ SSS -->
 <section id="sss">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="no"><i>08</i><span data-i18n="faq.no">Sorular</span></span>
+      <span class="no"><i>09</i><span data-i18n="faq.no">Sorular</span></span>
       <h2 data-i18n="faq.title">Sık sorulanlar</h2>
       <p data-i18n="faq.lead"></p>
     </div>
@@ -367,11 +397,11 @@
   <div><img id="lb-img" alt=""><p id="lb-cap"></p></div>
 </div>
 
-<script src="assets/js/config.js?v=11"></script>
+<script src="assets/js/config.js?v=12"></script>
 <script src="assets/js/i18n.js?v=8"></script>
 <script src="assets/js/i18n-cuv.js?v=8"></script>
-<script src="assets/js/i18n-plans.js?v=2"></script>
-<script src="assets/js/site.js?v=9"></script>
+<script src="assets/js/i18n-plans.js?v=3"></script>
+<script src="assets/js/site.js?v=10"></script>
 <script type="module" src="assets/js/viewer.js?v=5"></script>
 </body>
 </html>

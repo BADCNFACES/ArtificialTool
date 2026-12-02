@@ -26,10 +26,10 @@ window.SITE = {
   api: "https://api.artificialtool.org",
 
   // Bağlantılar
-  // launcher: "https://github.com/BADCNFACES/ArtificialTool/releases/download/ArtificialToolLauncher/ArtificialLauncher.exe",
-  launcher: "",   // şimdilik kapalı ("Launcher yakında"); açmak için üstteki satırı geri al                                  // ArtificialLauncher.exe indirme adresi (boşsa düğme "Launcher yakında" der)
-  sales: false,                                  // false → satın alım kapalı ("Yakında"); açınca true yap
-  bmc: "https://buymeacoffee.com/badcnfaces/membership",  // Buy Me a Coffee üyelik sayfası (lisans sunucusundaki BRAND.bmc ile aynı)
+  launcher: "https://github.com/BADCNFACES/ArtificialTool/releases/download/ArtificialToolLauncher/ArtificialLauncher.exe",                                  // ArtificialLauncher.exe indirme adresi (boşsa düğme "Launcher yakında" der)
+  sales: true,                                   // false → satın alım kapalı ("Yakında")
+  bmc: "https://buymeacoffee.com/fcartificialtool/membership",
+  bmcTip: "https://buymeacoffee.com/fcartificialtool",          // ek CaptureUV tokenı (5 € / token) sayfası  // Buy Me a Coffee üyelik sayfası (lisans sunucusundaki BRAND.bmc ile aynı)
   discord: "https://discord.gg/xuCJgxppgK",
   x: "https://x.com/Artificialtool",
 

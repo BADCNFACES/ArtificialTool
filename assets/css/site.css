@@ -296,6 +296,8 @@ html[dir=rtl] .hub .more svg{transform:scaleX(-1)}
 .plan li.inc{color:var(--mute)}
 .plan li.inc::before{background:rgba(169,168,224,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9A8E0' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/11px no-repeat}
 .plans-note{margin:16px 0 0;color:var(--dim);font-size:13px;text-align:center}
+.tk-link{color:var(--accent);font-weight:600}.tk-link:hover{text-decoration:underline}
+.tk-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 18px}.tk-price b{font:700 44px/1 var(--f-head)}.tk-price small{color:var(--mute);font-size:14px}.tk-price .btn{margin-inline-start:auto;align-self:center}
 
 .flow{margin-top:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);display:grid;grid-template-columns:260px 1fr;overflow:hidden}
 .flow-head{padding:28px;border-inline-end:1px solid var(--line);background:radial-gradient(120% 120% at 0 0,rgba(169,168,224,.12),transparent 60%)}

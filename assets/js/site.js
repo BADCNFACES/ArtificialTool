@@ -377,6 +377,36 @@
     });
   }
 
+  // ------------------------------------------------------------ ek token talebi
+  function tokenForm() {
+    const f = $("#tk-form");
+    if (!f) return;
+    const msg = $("#tk-msg"), send = $("#tk-send");
+    const err = k => { msg.className = "form-msg err"; msg.textContent = t("err." + k) || t("err.GENERIC"); };
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      msg.className = "form-msg"; msg.textContent = "";
+      const key = $("#tk-key").value.trim().toUpperCase(), email = $("#tk-email").value.trim(), payer = $("#tk-payer").value.trim();
+      const qty = parseInt($("#tk-qty").value, 10) || 0;
+      if (!/^[A-Z0-9]{5}(-?[A-Z0-9]{5}){3}$/.test(key)) return err("KEY_NOT_FOUND");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return err("BAD_EMAIL");
+      if (!payer) return err("NO_PAYER");
+      if (qty < 1) return err("BAD_QTY");
+      send.disabled = true; send.querySelector("span").textContent = t("f.sending");
+      try {
+        const res = await fetch((S.api || "").replace(/\/+$/, "") + "/v1/token_request", {
+          method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"},
+          body: JSON.stringify({key, email, payer, qty, note: $("#tk-note").value.trim(), lang, website: f.website.value})});
+        const r = await res.json();
+        if (!r.ok) throw new Error(r.error || "GENERIC");
+        f.innerHTML = `<div class="done"><span class="pill"><b>OK</b>${esc(t("tk.okTitle"))}</span><b class="grad-text mono">${esc(r.code)}</b><p class="muted">${esc(t("tk.okText"))}</p></div>`;
+      } catch (ex) {
+        err(String(ex.message || "").match(/^[A-Z_]+$/) ? ex.message : "NETWORK");
+        send.disabled = false; send.querySelector("span").textContent = t("tk.send");
+      }
+    });
+  }
+
   // ------------------------------------------------------------ belirme
   function reveal() {
     if (!("IntersectionObserver" in window)) { $$(".rv").forEach(x => x.classList.add("is-in")); return; }
@@ -418,7 +448,7 @@
   try { new MutationObserver(queueEn).observe(document.body, {childList: true, subtree: true, characterData: true}); } catch (e) { /* eski tarayıcı */ }
 
   lang = pickLang();
-  buildLang(); buildNav(); links(); marquee(); lightbox(); form(); cuv();
+  buildLang(); buildNav(); links(); marquee(); lightbox(); form(); tokenForm(); cuv();
   apply(); video(); reveal(); queueEn();
 
   // 3D modülü (CDN) yüklenemezse vitrinde hata göster
