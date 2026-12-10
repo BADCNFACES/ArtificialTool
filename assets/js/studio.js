@@ -1,24 +1,14 @@
-/* Artificial Tool — Capture Studio bölümü: motor sekmeleri */
+/* Artificial Tool — Capture Studio: motor sekmeleri (3B görüntüleyici capture3d.js'te) */
 (function () {
   const tabs = document.querySelectorAll("#cs-tabs button");
   if (!tabs.length) return;
   const panes = document.querySelectorAll(".cs-pane");
-  let auto = null, user = false;
-  function show(e) {
-    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.e === e)));
+  window.csEngine = "uv";
+  tabs.forEach(b => b.addEventListener("click", () => {
+    const e = b.dataset.e;
+    tabs.forEach(x => x.setAttribute("aria-selected", String(x === b)));
     panes.forEach(p => p.classList.toggle("on", p.dataset.e === e));
-  }
-  tabs.forEach(b => b.addEventListener("click", () => { user = true; clearInterval(auto); show(b.dataset.e); }));
-  const order = [...tabs].map(b => b.dataset.e);
-  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const box = document.querySelector(".cs-panes");
-  if (!reduce && "IntersectionObserver" in window && box) {
-    new IntersectionObserver(es => {
-      clearInterval(auto);
-      if (es[0].isIntersecting && !user) auto = setInterval(() => {
-        const cur = [...tabs].findIndex(b => b.getAttribute("aria-selected") === "true");
-        show(order[(cur + 1) % order.length]);
-      }, 7000);
-    }, {threshold: .35}).observe(box);
-  }
+    window.csEngine = e;
+    window.dispatchEvent(new CustomEvent("cs:engine", { detail: e }));
+  }));
 })();

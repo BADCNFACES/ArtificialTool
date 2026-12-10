@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=11">
+<link rel="stylesheet" href="assets/css/site.css?v=12">
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
@@ -49,8 +49,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Artificial Tool"><img src="assets/site/logo.png" alt=""><b>artiFiCial</b></a>
     <nav class="nav" id="nav">
-      <a href="#captureuv" class="nav-cuv" data-i18n="nav.cuv">CaptureUV</a>
-      <a href="#studio" data-i18n="nav.studio">Capture Studio</a>
+      <a href="#captureuv" class="nav-cuv">Capture Studio</a>
       <a href="#yeni" data-i18n="nav.done">Yeni hazır</a>
       <a href="#hublar" data-i18n="nav.hubs">Hub'lar</a>
       <a href="#vitrin" data-i18n="nav.3d">3D vitrin</a>
@@ -103,18 +102,18 @@
   </div>
 </section>
 
-<!-- ============================================================ CaptureUV -->
+<!-- ============================================================ Capture Studio -->
 <section id="captureuv" class="cuv">
   <div class="cuv-aura" aria-hidden="true"></div>
   <div class="wrap">
     <div class="cuv-head rv">
       <div class="cuv-brand">
-        <img class="cuv-logo" src="assets/captureuv/logo.png" alt="CaptureUV" width="1000" height="333">
+        <div class="cs-brand"><span class="cs-dot" aria-hidden="true"></span><b>CAPTURE</b><i>STUDIO</i></div>
         <div class="cuv-tags"><span class="ed ultimate" data-i18n="cuv.only">Yalnız Ultimate'te</span><span class="ed early">Early access</span></div>
       </div>
       <div class="cuv-copy">
-        <h2 data-i18n="cuv.title">Fotoğraftan oyuna hazır yüz</h2>
-        <p data-i18n="cuv.lead"></p>
+        <h2 data-i18n="cs.title">Fotoğraftan oyuna, tek stüdyo</h2>
+        <p data-i18n="cs.lead"></p>
       </div>
     </div>
 
@@ -122,117 +121,14 @@
       <div class="video cuv-video" id="cuv-video">
         <img src="assets/captureuv/poster.jpg" alt="" loading="lazy">
         <button class="play" type="button" aria-label="Play"><i><svg><use href="#i-play"/></svg></i></button>
-        <span class="cap" data-i18n="cuv.cap">CaptureUV · 1 dk</span>
+        <span class="cap">Capture Studio · 1 dk</span>
       </div>
       <div class="cuv-stats">
-        <div><b>10</b><span data-i18n="cuv.s1">açıdan fotoğraf</span></div>
+        <div><b>4</b><span data-i18n="cs.s1">motor tek sekmede</span></div>
         <div><b>4K</b><span data-i18n="cuv.s2">doku · normal · spec</span></div>
-        <div><b data-i18n="cuv.s3b">Toplu</b><span data-i18n="cuv.s3">bütün kadro tek klasörden</span></div>
+        <div><b>6</b><span data-i18n="cs.s3">oyun arasında dönüşüm</span></div>
         <div><b class="grad-text" data-i18n="cuv.s4b">1 tık</b><span data-i18n="cuv.s4">FET'e ya da mod paketine</span></div>
       </div>
-    </div>
-
-    <div class="cuv-main">
-      <div class="cuv-flow rv">
-        <ol class="cuv-steps">
-          <li><b>01</b><div><h3 data-i18n="cp1.t">Fotoğrafları bırak</h3><p data-i18n="cp1.p"></p></div></li>
-          <li><b>02</b><div><h3 data-i18n="cp2.t">Her açıdan oturt</h3><p data-i18n="cp2.p"></p></div></li>
-          <li><b>03</b><div><h3 data-i18n="cp3.t">4K doku ve temizlik</h3><p data-i18n="cp3.p"></p></div></li>
-          <li><b>04</b><div><h3 data-i18n="cp4.t">Oyuna aktar</h3><p data-i18n="cp4.p"></p></div></li>
-        </ol>
-      </div>
-      <div class="cuv-view rv">
-        <div class="views-top">
-          <h3 data-i18n="cuv.view.t">Tel kafesten dokuya</h3>
-          <div class="seg" role="tablist" id="view-seg">
-            <button role="tab" aria-selected="false" data-v="wire" data-i18n="vw.wire">Tel kafes</button>
-            <button role="tab" aria-selected="false" data-v="clay" data-i18n="vw.clay">Kil</button>
-            <button role="tab" aria-selected="true" data-v="tex" data-i18n="vw.tex">Doku</button>
-          </div>
-        </div>
-        <div class="view-stage" id="view-stage">
-          <img data-v="wire" src="assets/captureuv/wire.jpg" alt="">
-          <img data-v="clay" src="assets/captureuv/clay.jpg" alt="">
-          <img data-v="tex" class="on" src="assets/captureuv/tex.jpg" alt="">
-          <span class="view-tag">Francesco Pio Esposito</span>
-        </div>
-      </div>
-    </div>
-
-    <p class="cuv-note rv"><span class="ed early">Early access</span><span data-i18n="cuv.early"></span></p>
-  </div>
-</section>
-
-<!-- ============================================================ Capture Studio -->
-<section id="studio" class="cs">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="no"><i>CS</i><span>Capture Studio</span></span>
-      <h2 data-i18n="cs.title">Fotoğraftan oyuna, tek stüdyo</h2>
-      <p data-i18n="cs.lead"></p>
-    </div>
-
-    <!-- stüdyo penceresi çizimi -->
-    <div class="cs-window rv" aria-hidden="true">
-      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id="csg" x1="0" x2="1"><stop offset="0" stop-color="#8B8AC4"/><stop offset=".55" stop-color="#B79AC0"/><stop offset="1" stop-color="#D8A6B8"/></linearGradient>
-          <radialGradient id="csh" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#2a2a36"/><stop offset="1" stop-color="#15151b"/></radialGradient>
-        </defs>
-        <rect x="1" y="1" width="1198" height="418" rx="22" fill="#0e0e12" stroke="#2E2E38"/>
-        <rect x="1" y="1" width="1198" height="46" rx="22" fill="#141419"/><rect x="1" y="30" width="1198" height="17" fill="#141419"/>
-        <circle cx="28" cy="24" r="6" fill="#D78F8F"/><circle cx="48" cy="24" r="6" fill="#D9C08F"/><circle cx="68" cy="24" r="6" fill="#8FCFAE"/>
-        <rect x="430" y="12" width="96" height="24" rx="12" fill="url(#csg)"/><text x="478" y="29" text-anchor="middle" class="t-dk">CaptureUV</text>
-        <text x="575" y="29" text-anchor="middle" class="t-mu">CaptureSync</text>
-        <text x="675" y="29" text-anchor="middle" class="t-mu">CaptureGen</text>
-        <text x="765" y="29" text-anchor="middle" class="t-mu" data-i18n="cs.w.studio">Stüdyo</text>
-        <!-- foto şeridi -->
-        <g class="cs-shots">
-          <rect x="24" y="68" width="150" height="330" rx="14" fill="#121217" stroke="#22222A"/>
-          <g fill="#1b1b23" stroke="#2E2E38">
-            <rect x="40" y="84" width="54" height="66" rx="8"/><rect x="104" y="84" width="54" height="66" rx="8"/>
-            <rect x="40" y="160" width="54" height="66" rx="8"/><rect x="104" y="160" width="54" height="66" rx="8"/>
-            <rect x="40" y="236" width="54" height="66" rx="8"/><rect x="104" y="236" width="54" height="66" rx="8"/>
-            <rect x="40" y="312" width="54" height="66" rx="8"/><rect x="104" y="312" width="54" height="66" rx="8" stroke-dasharray="4 4"/>
-          </g>
-          <g fill="#3a3a48"><circle cx="67" cy="110" r="12"/><circle cx="131" cy="110" r="12"/><circle cx="67" cy="186" r="12"/><circle cx="131" cy="186" r="12"/><circle cx="67" cy="262" r="12"/><circle cx="131" cy="262" r="12"/><circle cx="67" cy="338" r="12"/></g>
-          <g fill="#3a3a48"><rect x="51" y="126" width="32" height="16" rx="8"/><rect x="115" y="126" width="32" height="16" rx="8"/><rect x="51" y="202" width="32" height="16" rx="8"/><rect x="115" y="202" width="32" height="16" rx="8"/><rect x="51" y="278" width="32" height="16" rx="8"/><rect x="115" y="278" width="32" height="16" rx="8"/><rect x="51" y="354" width="32" height="16" rx="8"/></g>
-          <text x="131" y="350" text-anchor="middle" class="t-mu">+</text>
-        </g>
-        <!-- 3B görünüm -->
-        <rect x="190" y="68" width="640" height="330" rx="14" fill="url(#csh)" stroke="#22222A"/>
-        <g transform="translate(510 236)"><g class="cs-head" fill="none" stroke="#A9A8E0" stroke-width="1.2">
-          <path d="M-92 -40 C-95 -120 95 -120 92 -40 C 94 10 80 60 52 92 C 30 116 -30 116 -52 92 C -80 60 -94 10 -92 -40Z" stroke-width="1.8"/>
-          <path d="M-92 -40 C-40 -30 40 -30 92 -40" opacity=".55"/>
-          <path d="M-88 10 C-40 22 40 22 88 10" opacity=".55"/>
-          <path d="M-70 60 C-30 72 30 72 70 60" opacity=".55"/>
-          <path d="M-80 -88 C-30 -78 30 -78 80 -88" opacity=".45"/>
-          <path d="M0 -118 C-8 -40 -8 40 0 114" opacity=".55"/>
-          <path d="M-46 -112 C-62 -40 -58 40 -32 108" opacity=".45"/>
-          <path d="M46 -112 C62 -40 58 40 32 108" opacity=".45"/>
-          <path d="M-80 -96 C-98 -40 -92 30 -66 82" opacity=".35"/>
-          <path d="M80 -96 C98 -40 92 30 66 82" opacity=".35"/>
-          <g stroke="url(#csg)" stroke-width="2.2"><path d="M-54 -12 C-44 -20 -26 -20 -16 -12 C-26 -6 -44 -6 -54 -12Z"/><path d="M54 -12 C44 -20 26 -20 16 -12 C26 -6 44 -6 54 -12Z"/><path d="M-6 -10 C-8 10 -14 24 -14 30 C-6 36 6 36 14 30 C14 24 8 10 6 -10"/><path d="M-30 58 C-12 52 12 52 30 58 C12 66 -12 66 -30 58Z"/></g>
-          <g fill="#D8A6B8" stroke="none"><circle cx="-54" cy="-12" r="2.4"/><circle cx="-16" cy="-12" r="2.4"/><circle cx="16" cy="-12" r="2.4"/><circle cx="54" cy="-12" r="2.4"/><circle cx="-14" cy="30" r="2.4"/><circle cx="14" cy="30" r="2.4"/><circle cx="-30" cy="58" r="2.4"/><circle cx="30" cy="58" r="2.4"/><circle cx="0" cy="96" r="2.4"/><circle cx="-80" cy="20" r="2.4"/><circle cx="80" cy="20" r="2.4"/></g>
-        </g></g>
-        <g transform="translate(206 84)"><rect width="190" height="28" rx="14" fill="#08080A" stroke="#2E2E38"/><rect x="3" y="3" width="62" height="22" rx="11" fill="#22222A"/><text x="34" y="18" text-anchor="middle" class="t-tx" data-i18n="vw.wire">Tel</text><text x="96" y="18" text-anchor="middle" class="t-mu" data-i18n="vw.clay">Kil</text><text x="156" y="18" text-anchor="middle" class="t-mu" data-i18n="vw.tex">Doku</text></g>
-        <g transform="translate(206 362)"><rect width="300" height="20" rx="10" fill="#08080A" stroke="#22222A"/><rect x="2" y="2" width="210" height="16" rx="8" fill="url(#csg)" opacity=".85"/></g>
-        <text x="520" y="377" class="t-mu" data-i18n="cs.w.stage">Modelleme · aşama 3 / 4</text>
-        <!-- ince ayar paneli -->
-        <rect x="846" y="68" width="330" height="330" rx="14" fill="#121217" stroke="#22222A"/>
-        <g class="t-tx">
-          <text x="866" y="100" class="t-hd" data-i18n="cs.w.fine">İnce ayar</text>
-        </g>
-        <g transform="translate(866 124)">
-          <g><text class="t-mu" y="0" data-i18n="cs.w.nose">Burun</text><rect y="10" width="290" height="4" rx="2" fill="#2E2E38"/><rect y="10" width="170" height="4" rx="2" fill="url(#csg)"/><circle cx="170" cy="12" r="7" fill="#ECECF1"/></g>
-          <g transform="translate(0 46)"><text class="t-mu" y="0" data-i18n="cs.w.chin">Çene</text><rect y="10" width="290" height="4" rx="2" fill="#2E2E38"/><rect y="10" width="120" height="4" rx="2" fill="url(#csg)"/><circle cx="120" cy="12" r="7" fill="#ECECF1"/></g>
-          <g transform="translate(0 92)"><text class="t-mu" y="0" data-i18n="cs.w.eye">Göz</text><rect y="10" width="290" height="4" rx="2" fill="#2E2E38"/><rect y="10" width="210" height="4" rx="2" fill="url(#csg)"/><circle cx="210" cy="12" r="7" fill="#ECECF1"/></g>
-          <g transform="translate(0 138)"><text class="t-mu" y="0" data-i18n="cs.w.ear">Kulak</text><rect y="10" width="290" height="4" rx="2" fill="#2E2E38"/><rect y="10" width="150" height="4" rx="2" fill="url(#csg)"/><circle cx="150" cy="12" r="7" fill="#ECECF1"/></g>
-          <g transform="translate(0 190)"><rect width="140" height="58" rx="10" fill="#1b1b23" stroke="#2E2E38"/><text x="70" y="26" text-anchor="middle" class="t-tx">4K</text><text x="70" y="44" text-anchor="middle" class="t-mu">color · normal</text>
-            <rect x="150" width="140" height="58" rx="10" fill="#1b1b23" stroke="#2E2E38"/><text x="220" y="26" text-anchor="middle" class="t-tx">Strand</text><text x="220" y="44" text-anchor="middle" class="t-mu" data-i18n="cs.w.hair">saç · kaş · sakal</text></g>
-        </g>
-        <rect x="866" y="350" width="290" height="32" rx="16" fill="url(#csg)"/><text x="1011" y="371" text-anchor="middle" class="t-dk" data-i18n="cs.w.export">Dışa aktar · FC 27</text>
-      </svg>
     </div>
 
     <!-- motor sekmeleri -->
@@ -243,70 +139,67 @@
       <button role="tab" aria-selected="false" data-e="gen"><i><svg><use href="#i-grid"/></svg></i><b>CaptureGen</b><span data-i18n="cs.gen.k">Fotoğraftan Cranium</span></button>
     </div>
 
-    <div class="cs-panes rv">
-      <article class="cs-pane on" data-e="uv">
-        <div class="cs-txt">
+    <div class="cs-main rv">
+      <div class="cs-panes">
+        <article class="cs-pane on" data-e="uv">
           <h3 data-i18n="cs.uv.t">CaptureUV · oyunun kendi kafası</h3>
           <p data-i18n="cs.uv.p"></p>
-          <ul><li data-i18n="cs.uv.l1"></li><li data-i18n="cs.uv.l2"></li><li data-i18n="cs.uv.l3"></li><li data-i18n="cs.uv.l4"></li></ul>
-        </div>
-        <ol class="cs-flow">
-          <li><i><svg><use href="#i-cam"/></svg></i><b data-i18n="cs.f.photos">Fotoğraflar</b><small data-i18n="cs.f.photos.s">ön · yan · çapraz · arka</small></li>
-          <li><i><svg><use href="#i-eye"/></svg></i><b data-i18n="cs.f.solve">Çok açılı çözüm</b><small data-i18n="cs.f.solve.s">yüz noktaları, kamera, kafatası</small></li>
-          <li><i><svg><use href="#i-grid"/></svg></i><b data-i18n="cs.f.fc">FC 27 kafa ağı</b><small data-i18n="cs.f.fc.s">göz, kulak, ağız oyuna göre</small></li>
-          <li><i><svg><use href="#i-ink"/></svg></i><b data-i18n="cs.f.tex">360° 4K doku</b><small data-i18n="cs.f.tex.s">ışık silme, seviyeleme, temizlik</small></li>
-          <li><i><svg><use href="#i-export"/></svg></i><b data-i18n="cs.f.out">Oyuna aktar</b><small data-i18n="cs.f.out.s">FET · mod paketi</small></li>
-        </ol>
-      </article>
-
-      <article class="cs-pane" data-e="uv2">
-        <div class="cs-txt">
+          <ol class="cs-steps">
+            <li><b>01</b><div><h4 data-i18n="cs.uv.s1t">Fotoğrafları bırak</h4><p data-i18n="cs.uv.s1"></p></div></li>
+            <li><b>02</b><div><h4 data-i18n="cs.uv.s2t">Her açıdan oturt</h4><p data-i18n="cs.uv.s2"></p></div></li>
+            <li><b>03</b><div><h4 data-i18n="cs.uv.s3t">360° 4K doku</h4><p data-i18n="cs.uv.s3"></p></div></li>
+            <li><b>04</b><div><h4 data-i18n="cs.uv.s4t">Oyuna aktar</h4><p data-i18n="cs.uv.s4"></p></div></li>
+          </ol>
+        </article>
+        <article class="cs-pane" data-e="uv2">
           <h3 data-i18n="cs.uv2.t">CaptureUV2 · yoğun model ve yontma</h3>
           <p data-i18n="cs.uv2.p"></p>
-          <ul><li data-i18n="cs.uv2.l1"></li><li data-i18n="cs.uv2.l2"></li><li data-i18n="cs.uv2.l3"></li><li data-i18n="cs.uv2.l4"></li></ul>
-        </div>
-        <div class="cs-cmp">
-          <div class="cs-col">
-            <b>CaptureUV</b>
-            <svg viewBox="0 0 120 140" aria-hidden="true"><g fill="none" stroke="#A9A8E0" stroke-width="1.2"><path d="M14 52C12 12 108 12 106 52C107 84 92 112 60 128C28 112 13 84 14 52Z" stroke-width="1.8"/><path d="M14 52L106 52M18 80L102 80M30 104L90 104M60 16L60 128M34 20L40 120M86 20L80 120" opacity=".55"/></g></svg>
-            <small data-i18n="cs.cmp.a">Oyun ağı · sağlam bütünlük · doğrudan FC'ye</small>
-          </div>
-          <div class="cs-col hi">
-            <b>CaptureUV2</b>
-            <svg viewBox="0 0 120 140" aria-hidden="true"><g fill="none" stroke="url(#csg)" stroke-width=".8"><path d="M14 52C12 12 108 12 106 52C107 84 92 112 60 128C28 112 13 84 14 52Z" stroke-width="1.8"/><path d="M14 40L106 40M13 52L107 52M14 64L106 64M16 76L104 76M20 88L100 88M26 100L94 100M34 112L86 112M60 14L60 128M48 15L50 126M72 15L70 126M36 18L40 122M84 18L80 122M24 26L30 114M96 26L90 114" opacity=".7"/><path d="M34 60C42 54 52 54 56 60M86 60C78 54 68 54 64 60M56 70C55 82 52 88 54 92C58 94 62 94 66 92C68 88 65 82 64 70M46 104C56 107 64 107 74 104" stroke-width="1.6"/></g></svg>
-            <small data-i18n="cs.cmp.b">Sık yüzey · fotoğrafa yontulmuş ayrıntı · 360° doku</small>
-          </div>
-        </div>
-      </article>
-
-      <article class="cs-pane" data-e="sync">
-        <div class="cs-txt">
+          <ol class="cs-steps">
+            <li><b>01</b><div><h4 data-i18n="cs.uv2.s1t"></h4><p data-i18n="cs.uv2.s1"></p></div></li>
+            <li><b>02</b><div><h4 data-i18n="cs.uv2.s2t"></h4><p data-i18n="cs.uv2.s2"></p></div></li>
+            <li><b>03</b><div><h4 data-i18n="cs.uv2.s3t"></h4><p data-i18n="cs.uv2.s3"></p></div></li>
+            <li><b>04</b><div><h4 data-i18n="cs.uv2.s4t"></h4><p data-i18n="cs.uv2.s4"></p></div></li>
+          </ol>
+        </article>
+        <article class="cs-pane" data-e="sync">
           <h3 data-i18n="cs.sync.t">CaptureSync · bir yüz, her oyun</h3>
           <p data-i18n="cs.sync.p"></p>
-          <ul><li data-i18n="cs.sync.l1"></li><li data-i18n="cs.sync.l2"></li><li data-i18n="cs.sync.l3"></li></ul>
-        </div>
-        <ol class="cs-flow">
-          <li><i><svg><use href="#i-dl"/></svg></i><b data-i18n="cs.f.src">Kaynak yüz</b><small data-i18n="cs.f.src.s">oyun dosyası ya da FBX</small></li>
-          <li><i><svg><use href="#i-layers"/></svg></i><b data-i18n="cs.f.read">Ağ + dokular</b><small data-i18n="cs.f.read.s">kafa, göz, ağız, saç kapağı</small></li>
-          <li><i><svg><use href="#i-grid"/></svg></i><b data-i18n="cs.f.map">Hedef kafaya taşıma</b><small data-i18n="cs.f.map.s">biçim hedef oyunun ağına</small></li>
-          <li><i><svg><use href="#i-ink"/></svg></i><b data-i18n="cs.f.rebake">Doku yeniden işlenir</b><small data-i18n="cs.f.rebake.s">hedef UV · normal · spec</small></li>
-          <li><i><svg><use href="#i-export"/></svg></i><b data-i18n="cs.f.dst">Hedef oyun</b><small data-i18n="cs.f.dst.s">oyuna hazır paket</small></li>
-        </ol>
-      </article>
-
-      <article class="cs-pane" data-e="gen">
-        <div class="cs-txt">
+          <ol class="cs-steps">
+            <li><b>01</b><div><h4 data-i18n="cs.sync.s1t"></h4><p data-i18n="cs.sync.s1"></p></div></li>
+            <li><b>02</b><div><h4 data-i18n="cs.sync.s2t"></h4><p data-i18n="cs.sync.s2"></p></div></li>
+            <li><b>03</b><div><h4 data-i18n="cs.sync.s3t"></h4><p data-i18n="cs.sync.s3"></p></div></li>
+            <li><b>04</b><div><h4 data-i18n="cs.sync.s4t"></h4><p data-i18n="cs.sync.s4"></p></div></li>
+          </ol>
+        </article>
+        <article class="cs-pane" data-e="gen">
           <h3 data-i18n="cs.gen.t">CaptureGen · fotoğraftan Cranium yüzü</h3>
           <p data-i18n="cs.gen.p"></p>
-          <ul><li data-i18n="cs.gen.l1"></li><li data-i18n="cs.gen.l2"></li><li data-i18n="cs.gen.l3"></li></ul>
+          <ol class="cs-steps">
+            <li><b>01</b><div><h4 data-i18n="cs.gen.s1t"></h4><p data-i18n="cs.gen.s1"></p></div></li>
+            <li><b>02</b><div><h4 data-i18n="cs.gen.s2t"></h4><p data-i18n="cs.gen.s2"></p></div></li>
+            <li><b>03</b><div><h4 data-i18n="cs.gen.s3t"></h4><p data-i18n="cs.gen.s3"></p></div></li>
+            <li><b>04</b><div><h4 data-i18n="cs.gen.s4t"></h4><p data-i18n="cs.gen.s4"></p></div></li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="cs-view">
+        <div class="views-top">
+          <span class="cs-vlabel" id="cs-vlabel" data-i18n="cs.v.uv">CaptureUV · FC 27 oyun kafası</span>
+          <div class="seg" role="tablist" id="cs-mode">
+            <button role="tab" aria-selected="false" data-m="wire" data-i18n="vw.wire">Tel kafes</button>
+            <button role="tab" aria-selected="false" data-m="clay" data-i18n="vw.clay">Kil</button>
+            <button role="tab" aria-selected="true" data-m="tex" data-i18n="vw.tex">Doku</button>
+          </div>
         </div>
-        <ol class="cs-flow">
-          <li><i><svg><use href="#i-cam"/></svg></i><b data-i18n="cs.f.photo1">Fotoğraf</b><small data-i18n="cs.f.photo1.s">ön yüz yeterli</small></li>
-          <li><i><svg><use href="#i-eye"/></svg></i><b data-i18n="cs.f.meas">Yüz ölçümü</b><small data-i18n="cs.f.meas.s">oranlar, ten, saç</small></li>
-          <li><i><svg><use href="#i-key"/></svg></i><b data-i18n="cs.f.prof">Cranium profili</b><small>.cranium.json</small></li>
-          <li><i><svg><use href="#i-stack"/></svg></i><b>Cranium Hub</b><small data-i18n="cs.f.hub.s">kaydırıcılarla ince ayar</small></li>
-        </ol>
-      </article>
+        <div class="cs-stage" id="cs-3d">
+          <img class="cs-poster" src="assets/captureuv/tex.jpg" alt="" loading="lazy">
+          <div class="cs-load" id="cs-load"><i></i><span data-i18n="cs.v.load">3B model yükleniyor…</span></div>
+          <div class="cs-tags" id="cs-tags"></div>
+          <span class="cs-stat" id="cs-stat"></span>
+          <span class="cs-hint" data-i18n="cs.v.hint">Sürükle: döndür · tekerlek: yakınlaş</span>
+        </div>
+      </div>
     </div>
 
     <!-- CaptureSync tablosu -->
@@ -317,7 +210,7 @@
       </div>
       <div class="cs-tbl-wrap">
         <table class="cs-tbl">
-          <thead><tr><th data-i18n="cs.tbl.from">Kaynak ↓ / Hedef →</th><th>FC 27</th><th>FC 26</th><th>FC 25</th><th>FC 24</th><th>FIFA 23</th></tr></thead>
+          <thead><tr><th data-i18n="cs.tbl.from">Kaynak ↓ · Hedef →</th><th>FC 27</th><th>FC 26</th><th>FC 25</th><th>FC 24</th><th>FIFA 23</th></tr></thead>
           <tbody>
             <tr><th>FC 27</th><td class="x">—</td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
             <tr><th>FC 26</th><td class="y"></td><td class="x">—</td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
@@ -325,7 +218,6 @@
             <tr><th>FC 24</th><td class="y"></td><td class="y"></td><td class="y"></td><td class="x">—</td><td class="y"></td></tr>
             <tr><th>FIFA 23</th><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="x">—</td></tr>
             <tr><th>eFootball</th><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td></tr>
-            <tr><th data-i18n="cs.tbl.fbx">Herhangi bir FBX</th><td class="y"></td><td class="y"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr>
           </tbody>
         </table>
       </div>
@@ -336,14 +228,16 @@
       <div class="cs-ft rv"><i><svg><use href="#i-cam"/></svg></i><h4 data-i18n="cs.ft1.t">Tekli ve toplu</h4><p data-i18n="cs.ft1.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-ink"/></svg></i><h4 data-i18n="cs.ft2.t">Fotoğraf promptu</h4><p data-i18n="cs.ft2.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-layers"/></svg></i><h4 data-i18n="cs.ft3.t">Aşama aşama modelleme</h4><p data-i18n="cs.ft3.p"></p></div>
-      <div class="cs-ft rv"><i><svg><use href="#i-eye"/></svg></i><h4 data-i18n="cs.ft4.t">Tel, kil, doku görünümü</h4><p data-i18n="cs.ft4.p"></p></div>
-      <div class="cs-ft rv"><i><svg><use href="#i-grid"/></svg></i><h4 data-i18n="cs.ft5.t">İnce ayar kaydırıcıları</h4><p data-i18n="cs.ft5.p"></p></div>
+      <div class="cs-ft rv"><i><svg><use href="#i-eye"/></svg></i><h4 data-i18n="cs.ft4.t">Tel, kil, doku</h4><p data-i18n="cs.ft4.p"></p></div>
+      <div class="cs-ft rv"><i><svg><use href="#i-grid"/></svg></i><h4 data-i18n="cs.ft5.t">İnce ayar</h4><p data-i18n="cs.ft5.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-pore"/></svg></i><h4 data-i18n="cs.ft6.t">Doku görüntüleyici</h4><p data-i18n="cs.ft6.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-hair"/></svg></i><h4 data-i18n="cs.ft7.t">Saç bölgeleri ve strand</h4><p data-i18n="cs.ft7.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-stack"/></svg></i><h4 data-i18n="cs.ft8.t">Stüdyo ve portfolyo</h4><p data-i18n="cs.ft8.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-key"/></svg></i><h4 data-i18n="cs.ft9.t">Token ile dışa aktarım</h4><p data-i18n="cs.ft9.p"></p></div>
       <div class="cs-ft rv"><i><svg><use href="#i-globe"/></svg></i><h4 data-i18n="cs.ft10.t">Canlı destek sohbeti</h4><p data-i18n="cs.ft10.p"></p></div>
     </div>
+
+    <p class="cuv-note rv"><span class="ed early">Early access</span><span data-i18n="cuv.early"></span></p>
   </div>
 </section>
 
@@ -583,10 +477,11 @@
 
 <script src="assets/js/config.js?v=20261202"></script>
 <script src="assets/js/i18n.js?v=8"></script>
-<script src="assets/js/i18n-cuv.js?v=9"></script>
+<script src="assets/js/i18n-cuv.js?v=10"></script>
 <script src="assets/js/i18n-plans.js?v=3"></script>
 <script src="assets/js/site.js?v=20261202"></script>
-<script src="assets/js/studio.js?v=1"></script>
+<script src="assets/js/studio.js?v=2"></script>
+<script type="module" src="assets/js/capture3d.js?v=1"></script>
 <script type="module" src="assets/js/viewer.js?v=5"></script>
 </body>
 </html>
