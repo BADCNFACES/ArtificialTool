@@ -1055,4 +1055,19 @@
     "cs.gen.s4t": "Cranium Hub", "cs.gen.s4": "Fine-tune with sliders and assign to a squad player; it shows up in your portfolio.",
     "cs.tbl.p": "From the game in the row to the game in the column. A filled dot means the conversion is available.",
   });
+  /* ---- v8.2: UV2 sekmesi kaldırıldı, örnek yüz Xavi Espart ---- */
+  A("tr", {
+    "cs.lead": "Capture Studio yüzle ilgili her işi tek sekmede toplar. CaptureUV fotoğraflardan oyunun kendi kafasını çıkarır, CaptureSync yüzü oyunlar arasında taşır, CaptureGen fotoğraftan saçı, sakalı ve ten dokusuyla bir Cranium yüzü üretir. Aşağıdaki modeller motorların gerçek çıktıları: çevir, yakınlaş, tel kafes / kil / doku arasında geç.",
+    "cs.v.uv": "CaptureUV · FC 27 oyun kafası · Xavi Espart",
+    "cs.v.sync": "CaptureSync · FC 26 kafa ağı → FC 27 kafa ağı · varsayılan ten dokusu",
+    "cs.v.gen": "CaptureGen · Cranium yüzü, saç ve ten dokusuyla · Xavi Espart",
+    "cs.gen.s2": "Yüz oranları, ten rengi, saç ve sakal türü fotoğraftan çıkarılır; saç, sakal ve kaş bütün açılardan ayrıştırılır.",
+  });
+  A("en", {
+    "cs.lead": "Capture Studio puts every face job in one tab. CaptureUV builds the game's own head from photos, CaptureSync moves faces between games, and CaptureGen turns a photo into a Cranium face with hair, beard and skin texture. The models below are real engine output: spin, zoom, and switch between wireframe, clay and texture.",
+    "cs.v.uv": "CaptureUV · FC 27 game head · Xavi Espart",
+    "cs.v.sync": "CaptureSync · FC 26 head mesh → FC 27 head mesh · default skin texture",
+    "cs.v.gen": "CaptureGen · Cranium face with hair and skin texture · Xavi Espart",
+    "cs.gen.s2": "Face proportions, skin tone, hair and beard type are read from the photo; hair, beard and brows are separated across all views.",
+  });
 })();

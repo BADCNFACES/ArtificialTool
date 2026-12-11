@@ -1,6 +1,7 @@
 /* Artificial Tool — Capture Studio 3B görüntüleyici: motorların gerçek ağları
-   (CaptureUV: FC 27 oyun kafası, CaptureUV2: yoğun yüzey, CaptureSync: FC 26 → FC 27
-   kafa ağı, CaptureGen: Cranium temel kafası). Tel kafes / kil / doku. */
+   (CaptureUV: Xavi Espart FC 27 oyun kafası, CaptureSync: FC 26 → FC 27 kafa ağı
+   varsayılan ten dokusuyla, CaptureGen: Xavi Espart Cranium yüzü saç / sakal /
+   dokuyla). Tel kafes / kil / doku. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -12,9 +13,8 @@ if (box) {
   const base = "assets/capture/";
   const ENG = {
     uv:   { files: ["uv.glb"], mode: "tex", label: "cs.v.uv" },
-    uv2:  { files: ["uv2.glb"], mode: "tex", label: "cs.v.uv2" },
-    sync: { files: ["fc26.glb", "fc27.glb"], mode: "wire", label: "cs.v.sync", tags: ["FC 26", "FC 27"] },
-    gen:  { files: ["fc27.glb"], mode: "clay", label: "cs.v.gen" },
+    sync: { files: ["fc26.glb", "fc27.glb"], mode: "tex", label: "cs.v.sync", tags: ["FC 26", "FC 27"] },
+    gen:  { files: ["gen.glb"], mode: "tex", label: "cs.v.gen" },
   };
   const modeSeg = document.getElementById("cs-mode");
   const labelEl = document.getElementById("cs-vlabel");
@@ -25,7 +25,7 @@ if (box) {
   const loader = new GLTFLoader();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const clayMat = new THREE.MeshStandardMaterial({ color: 0x8f8984, roughness: 0.62, metalness: 0 });
+  const clayMat = new THREE.MeshStandardMaterial({ color: 0x7a746f, roughness: 0.62, metalness: 0 });
   const clayEye = new THREE.MeshStandardMaterial({ color: 0xb4afaa, roughness: 0.25, metalness: 0 });
   const wireBase = new THREE.MeshStandardMaterial({ color: 0x16161c, roughness: 0.9, metalness: 0,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -78,6 +78,14 @@ if (box) {
       if (eye && o.material) { o.material.roughness = 0.12; o.material.envMapIntensity = 1.2; }
       o.userData.tex = o.material;
       o.userData.eye = eye;
+      // saç / sakal kartları (CaptureGen): alfa dokulu; kilde koyu kil, tel kafeste gizli
+      const hair = /hair|beard/i.test(o.name) || /hair|beard/i.test(o.material && o.material.name || "");
+      o.userData.hair = hair;
+      if (hair && o.material) {
+        o.material.alphaTest = 0.35; o.material.side = THREE.DoubleSide; o.material.roughness = 0.75;
+        const hc = o.material.clone(); hc.color = new THREE.Color(0x5e5955); o.userData.clay = hc;
+        o.renderOrder = 2;
+      }
       const w = new THREE.Mesh(o.geometry, wireMat); w.visible = false; w.userData.wire = true;
       o.add(w);
     });
@@ -85,7 +93,8 @@ if (box) {
   function applyMode() {
     stage.traverse(o => {
       if (!o.isMesh) return;
-      if (o.userData.wire) { o.visible = mode === "wire"; return; }
+      if (o.userData.wire) { o.visible = mode === "wire" && !o.parent.userData.hair; return; }
+      if (o.userData.hair) { o.visible = mode !== "wire"; o.material = mode === "clay" ? o.userData.clay : o.userData.tex; return; }
       o.material = mode === "tex" ? o.userData.tex : mode === "clay" ? (o.userData.eye ? clayEye : clayMat) : wireBase;
     });
     modeSeg.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.m === mode)));
